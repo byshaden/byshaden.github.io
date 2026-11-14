@@ -23,7 +23,7 @@ button{font:inherit;color:inherit}
 .nav{position:sticky;top:0;z-index:20;background:rgba(13,17,23,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line2)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:600}
-.mono-badge{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;font-family:var(--disp);font-weight:700;font-size:14px;color:#0b0f16;background:linear-gradient(135deg,var(--vi),var(--cy))}
+.mono-badge{display:block;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);box-shadow:0 0 18px -6px rgba(167,139,250,.6)}
 .logo-txt{font-size:15px}
 .links{display:flex;align-items:center;gap:4px}
 .links a{padding:10px 12px;border-radius:10px;font-size:14px;color:var(--mut);transition:color .2s,background .2s}
