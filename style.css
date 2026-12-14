@@ -445,3 +445,39 @@ html[dir=rtl] .links .pill{padding:3px 14px 3px 4px}
 @media (pointer:coarse),(max-width:760px){
   .ar-name{font-size:clamp(80px,24vw,112px)}
 }
+
+/* project card drawings */
+.card .fig{height:92px;margin:-4px 0 16px;display:flex;align-items:center}
+.card .fig svg{height:100%;width:auto;max-width:100%;overflow:visible;direction:ltr}
+html[dir=rtl] .card .fig{justify-content:flex-start}
+.fig *{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fig .f-soft{stroke:var(--blush-2);stroke-width:1.5}
+.fig .f-line{stroke:var(--rose);stroke-width:2.2;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.6s var(--ease)}
+.fig .f-band{fill:rgba(184,96,95,.1);stroke:none}
+.fig .f-dot{fill:var(--rose-ink);stroke:none}
+.fig .f-t{fill:var(--ink-2);stroke:none;font:600 10px var(--sans);letter-spacing:.04em}
+.fig .f-box{stroke:var(--rose);stroke-width:1.8}
+.fig .f-fill{fill:var(--blush)}
+.fig .f-ink{stroke:var(--rose-soft);stroke-width:3}
+.fig .f-arr{stroke:var(--rose);stroke-width:1.6;stroke-dasharray:3 4;animation:fflow 1.2s linear infinite}
+.fig .f-cells rect,.fig .f-plates circle{fill:var(--blush);stroke:var(--blush-2);stroke-width:1.2;transition:fill .5s}
+.fig .f-cells .hot,.fig .f-plates .hot{fill:var(--rose);stroke:var(--rose)}
+.fig .f-steps circle{fill:var(--rose);stroke:none}
+.fig .f-type circle{fill:var(--rose);stroke:none;animation:ftype 1.4s ease-in-out infinite}
+.fig .f-type circle:nth-child(2){animation-delay:.18s}.fig .f-type circle:nth-child(3){animation-delay:.36s}
+.fig .f-bars rect{fill:var(--rose-soft);stroke:none}.fig .f-bars .b1{fill:var(--rose-ink)}
+.fig .f-cols rect{fill:var(--rose-soft);stroke:none;transform-box:fill-box;transform-origin:bottom;transition:transform .9s var(--ease) var(--d)}
+.fig .f-cols .hot{fill:var(--rose-ink)}
+.fig .f-mid{stroke:var(--rose);stroke-width:1.2;stroke-dasharray:2 4}
+.fig .f-route{stroke:var(--rose-soft);stroke-width:2;stroke-dasharray:1;transition:stroke-dashoffset 1.8s var(--ease)}
+.fig .f-stops circle{fill:var(--berry);stroke:var(--rose-soft);stroke-width:2}
+.fig .f-stops .last{fill:var(--rose-soft);animation:fglow 2.4s ease-in-out infinite}
+.card.dark .fig .f-t{fill:#ecd3d6}
+/* drawn in when the card scrolls into view */
+.card.rv:not(.in) .f-line,.card.rv:not(.in) .f-route{stroke-dashoffset:1}
+.card.rv:not(.in) .f-cols rect{transform:scaleY(.05)}
+.card:hover .f-plates .hot{fill:var(--rose-ink)}
+@keyframes fflow{to{stroke-dashoffset:-14}}
+@keyframes ftype{0%,60%,100%{opacity:.25}30%{opacity:1}}
+@keyframes fglow{50%{stroke-width:6;stroke:rgba(234,184,178,.4)}}
+@media (prefers-reduced-motion:reduce){.fig *{animation:none!important;transition:none!important}.fig .f-dot{display:none}}

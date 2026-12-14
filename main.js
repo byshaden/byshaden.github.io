@@ -8,17 +8,17 @@
   /* ---------- data ---------- */
   var more = [
     { url: "https://github.com/byshaden/Wesad", name: { en: "Stress Detection", ar: "كشف التوتر" }, meta: { en: "team of 4 · machine learning", ar: "فريق من 4 · تعلّم آلة" },
-      desc: { en: "Classifies stress from wearable signals (WESAD) and compares four tuned models in a Streamlit app.", ar: "تصنيف التوتر من إشارات الأجهزة القابلة للارتداء (WESAD) ومقارنة أربعة نماذج في تطبيق Streamlit." }, stack: "xgboost · svm · streamlit" },
+      desc: { en: "Classifies stress from wearable signals (WESAD) and compares four tuned models in a Streamlit app.", ar: "تصنيف التوتر من إشارات الأجهزة القابلة للارتداء (WESAD) ومقارنة أربعة نماذج في تطبيق Streamlit." }, stack: "xgboost · svm · streamlit", fig: "stress" },
     { url: "https://github.com/byshaden/RAG-System", name: { en: "RAG System", ar: "نظام RAG" }, meta: { en: "solo · LLM", ar: "فردي · نماذج لغوية" },
-      desc: { en: "Answers questions grounded strictly in a PDF, with diverse retrieval and conversation memory.", ar: "يجيب على الأسئلة اعتمادًا على ملف PDF فقط، مع استرجاع متنوع وذاكرة للمحادثة." }, stack: "langchain · cohere · faiss · llama 3.3" },
+      desc: { en: "Answers questions grounded strictly in a PDF, with diverse retrieval and conversation memory.", ar: "يجيب على الأسئلة اعتمادًا على ملف PDF فقط، مع استرجاع متنوع وذاكرة للمحادثة." }, stack: "langchain · cohere · faiss · llama 3.3", fig: "rag" },
     { url: "https://github.com/byshaden/Saudi-Culinary-Chatbot", name: { en: "Norah · نورة", ar: "نورة · Norah" }, meta: { en: "team of 4 · NLP", ar: "فريق من 4 · لغة" },
-      desc: { en: "A bilingual chatbot that introduces Saudi cuisine through conversation and step-by-step recipes.", ar: "شات بوت ثنائي اللغة يعرّف بالمطبخ السعودي عبر المحادثة ووصفات خطوة بخطوة." }, stack: "python · nlp · streamlit" },
+      desc: { en: "A bilingual chatbot that introduces Saudi cuisine through conversation and step-by-step recipes.", ar: "شات بوت ثنائي اللغة يعرّف بالمطبخ السعودي عبر المحادثة ووصفات خطوة بخطوة." }, stack: "python · nlp · streamlit", fig: "norah" },
     { url: "https://github.com/byshaden/Transfer-learning-and-finetuning", name: { en: "Food11 Classifier", ar: "مصنّف Food11" }, meta: { en: "solo · vision", ar: "فردي · رؤية" },
-      desc: { en: "EfficientNetB0 on 11 food classes, comparing feature extraction with fine-tuning.", ar: "EfficientNetB0 على 11 فئة طعام، مع مقارنة استخراج الخصائص بالضبط الدقيق." }, stack: "tensorflow · efficientnet · mlflow" },
-    { url: "https://github.com/byshaden/ai-bootcamp-journey", img: "img/riyadh_chart.jpg", name: { en: "Riyadh Real Estate EDA", ar: "تحليل عقارات الرياض" }, meta: { en: "data analysis", ar: "تحليل بيانات" },
-      desc: { en: "Cleaned and analyzed Riyadh property listings: premium districts show 2–3× higher median prices.", ar: "تنظيف وتحليل عروض العقارات في الرياض: الأحياء المميزة أعلى بمرتين إلى ثلاث في متوسط السعر." }, stack: "pandas · matplotlib · seaborn" },
+      desc: { en: "EfficientNetB0 on 11 food classes, comparing feature extraction with fine-tuning.", ar: "EfficientNetB0 على 11 فئة طعام، مع مقارنة استخراج الخصائص بالضبط الدقيق." }, stack: "tensorflow · efficientnet · mlflow", fig: "food" },
+    { url: "https://github.com/byshaden/ai-bootcamp-journey", name: { en: "Riyadh Real Estate EDA", ar: "تحليل عقارات الرياض" }, meta: { en: "data analysis", ar: "تحليل بيانات" },
+      desc: { en: "Cleaned and analyzed Riyadh property listings: premium districts show 2–3× higher median prices.", ar: "تنظيف وتحليل عروض العقارات في الرياض: الأحياء المميزة أعلى بمرتين إلى ثلاث في متوسط السعر." }, stack: "pandas · matplotlib · seaborn", fig: "eda" },
     { url: "https://github.com/byshaden/ai-bootcamp-journey", dark: true, name: { en: "AI Bootcamp Journey", ar: "رحلة المعسكر" }, meta: { en: "+ 8 more tasks", ar: "+ 8 مهام أخرى" },
-      desc: { en: "From regression to autoencoders: CNN 89.2%, LSTM 86.5%, breast-cancer classifier with 98.6% recall.", ar: "من الانحدار إلى المشفّرات التلقائية: CNN بدقة 89.2٪، LSTM بدقة 86.5٪، ومصنّف سرطان الثدي باستدعاء 98.6٪." }, stack: "classical ml · deep learning · cv · data" }
+      desc: { en: "From regression to autoencoders: CNN 89.2%, LSTM 86.5%, breast-cancer classifier with 98.6% recall.", ar: "من الانحدار إلى المشفّرات التلقائية: CNN بدقة 89.2٪، LSTM بدقة 86.5٪، ومصنّف سرطان الثدي باستدعاء 98.6٪." }, stack: "classical ml · deep learning · cv · data", fig: "camp" }
   ];
   var path = [
     { now: true, w: { en: "2026 —", ar: "2026 —" }, t: { en: "Founder & Developer", ar: "مؤسِّسة ومطوّرة" }, o: { en: "Luqya · getluqya.com", ar: "لُقيا · getluqya.com" }, d: { en: "Building a Saudi digital-invitation platform, now in pre-launch: product, design and development.", ar: "أبني منصة دعوات رقمية سعودية، قبل الإطلاق: المنتج والتصميم والتطوير." } },
@@ -33,11 +33,25 @@
     ["data", "Python · SQL · Pandas · NumPy · Plotly"],
     ["ship", "FastAPI · Streamlit · Gradio · Docker · MLflow"]
   ];
+
+  /* ---------- small line drawings, one per project card ---------- */
+  var FIG = {
+    stress: '<svg viewBox="0 0 240 90"><path class="f-soft" d="M6 62H234"/><path class="f-line" pathLength="1" d="M6 52 H40 l6-10 6 18 6-26 6 18 H96 q8 0 12-8 l5-26 6 50 6-40 5 24 q4 12 14 12 H234"/><rect class="f-band" x="104" y="8" width="48" height="66" rx="8"/><circle class="f-dot" r="3.6"><animateMotion dur="4.2s" repeatCount="indefinite" path="M6 52 H40 l6-10 6 18 6-26 6 18 H96 q8 0 12-8 l5-26 6 50 6-40 5 24 q4 12 14 12 H234"/></circle><text x="128" y="86" class="f-t">stress</text></svg>',
+    rag: '<svg viewBox="0 0 240 90"><path class="f-box" d="M14 14h30l10 10v50H14z"/><path class="f-soft" d="M44 14v10h10"/><path class="f-ink" d="M22 34h22M22 44h26M22 54h18M22 64h24"/><path class="f-arr" d="M64 46h28"/><g class="f-cells"><rect x="100" y="22" width="14" height="14" rx="3"/><rect x="118" y="22" width="14" height="14" rx="3" class="hot"/><rect x="136" y="22" width="14" height="14" rx="3"/><rect x="100" y="40" width="14" height="14" rx="3"/><rect x="118" y="40" width="14" height="14" rx="3"/><rect x="136" y="40" width="14" height="14" rx="3" class="hot"/><rect x="100" y="58" width="14" height="14" rx="3" class="hot"/><rect x="118" y="58" width="14" height="14" rx="3"/><rect x="136" y="58" width="14" height="14" rx="3"/></g><path class="f-arr" d="M158 46h20"/><path class="f-box" d="M184 26h46a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8h-30l-10 10v-10h-6a8 8 0 0 1-8-8V34a8 8 0 0 1 8-8z"/><path class="f-ink" d="M192 40h30M192 49h20"/></svg>',
+    norah: '<svg viewBox="0 0 240 90"><path class="f-box f-fill" d="M134 8h92a8 8 0 0 1 8 8v16a8 8 0 0 1-8 8h-84l-10 8V16a8 8 0 0 1 8-8z"/><path class="f-ink" d="M146 24h56"/><path class="f-box" d="M14 46h112a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8H24l-10 6V54a8 8 0 0 1 8-8z" transform="translate(-6 -2)"/><g class="f-steps"><circle cx="22" cy="58" r="5"/><path class="f-ink" d="M32 58h56"/><circle cx="22" cy="72" r="5"/><path class="f-ink" d="M32 72h40"/></g><g class="f-type"><circle cx="150" cy="70" r="3"/><circle cx="160" cy="70" r="3"/><circle cx="170" cy="70" r="3"/></g></svg>',
+    food: '<svg viewBox="0 0 240 90"><g class="f-plates"></g><path class="f-arr" d="M128 46h22"/><g class="f-bars"><rect x="160" y="22" width="70" height="9" rx="4.5" class="b1"/><rect x="160" y="41" width="34" height="9" rx="4.5"/><rect x="160" y="60" width="18" height="9" rx="4.5"/></g></svg>',
+    eda: '<svg viewBox="0 0 240 90"><path class="f-soft" d="M12 80H232M12 80V8"/><g class="f-cols"></g><path class="f-mid" d="M12 44H232"/><text x="232" y="38" class="f-t" text-anchor="end">median</text></svg>',
+    camp: '<svg viewBox="0 0 240 90"><path class="f-route" pathLength="1" d="M14 70 C50 70 46 26 84 30 S122 70 156 56 S196 14 226 18"/><g class="f-stops"><circle cx="14" cy="70" r="5"/><circle cx="84" cy="30" r="5"/><circle cx="156" cy="56" r="5"/><circle cx="226" cy="18" r="7" class="last"/></g><text x="14" y="88" class="f-t">regression</text><text x="212" y="10" class="f-t" text-anchor="end">autoencoders</text></svg>'
+  };
+  /* Food11: eleven classes, one picked */
+  (function () { var g = ""; for (var i = 0; i < 11; i++) { var cx = 18 + (i % 4) * 28, cy = 18 + Math.floor(i / 4) * 27; g += '<circle cx="' + cx + '" cy="' + cy + '" r="10"' + (i === 6 ? ' class="hot"' : "") + "/>"; } FIG.food = FIG.food.replace('<g class="f-plates"></g>', '<g class="f-plates">' + g + "</g>"); })();
+  /* Riyadh: median price by district, same shape as the analysis chart (top districts 2-3x the rest) */
+  (function () { var h = [1.45, 0.92, 0.9, 0.8, 0.77, 0.76, 0.76, 0.6, 0.6, 0.58], g = ""; h.forEach(function (v, i) { var bh = v / 1.45 * 68; g += '<rect x="' + (22 + i * 21) + '" y="' + (80 - bh) + '" width="13" height="' + bh + '" rx="3"' + (i < 3 ? ' class="hot"' : "") + ' style="--d:' + i * 60 + 'ms"/>'; }); FIG.eda = FIG.eda.replace('<g class="f-cols"></g>', '<g class="f-cols">' + g + "</g>"); })();
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
   function render() {
     var go = lang === "ar" ? "عرض المشروع <b>←</b>" : "View repo <b>→</b>";
     $("#grid").innerHTML = more.map(function (p, i) {
-      var body = '<span class="cm">' + esc(p.meta[lang]) + "</span><h4>" + esc(p.name[lang]) + "</h4><p>" + esc(p.desc[lang]) + '</p><span class="cs" dir="ltr">' + p.stack + '</span><span class="go">' + go + "</span>";
+      var body = (p.fig ? '<div class="fig" aria-hidden="true">' + FIG[p.fig] + "</div>" : "") + '<span class="cm">' + esc(p.meta[lang]) + "</span><h4>" + esc(p.name[lang]) + "</h4><p>" + esc(p.desc[lang]) + '</p><span class="cs" dir="ltr">' + p.stack + '</span><span class="go">' + go + "</span>";
       var cls = "card rv" + (p.dark ? " dark" : "") + (p.img ? " img" : "");
       return '<a class="' + cls + '" style="--i:' + (i % 3) + '" href="' + p.url + '" target="_blank" rel="noopener">' + (p.img ? '<div class="ci"><img src="' + p.img + '" alt="" loading="lazy"></div><div class="cb">' + body + "</div>" : body) + "</a>";
     }).join("");
@@ -396,7 +410,7 @@
 
 
   /* ---------- section navigator ---------- */
-  var SN = { en: ["Shaden", "Expertise", "Work", "Experience", "Contact"], ar: ["شادن", "خبراتي", "أعمالي", "المسيرة", "تواصل"] };
+  var SN = { en: ["About", "Expertise", "Work", "Experience", "Contact"], ar: ["عني", "خبراتي", "أعمالي", "المسيرة", "تواصل"] };
   var snLinks = $$(".secnav a"), snSecs = $$("[data-sec]"), snActive = 0;
   function snUpdate() {
     var mid = innerHeight * 0.45, idx = 0, frac = 0;
@@ -437,7 +451,7 @@
     c_k: "سلامة · فريق من 3 · دوري: مهندسة تعلّم آلة",
     c_l: "في الأماكن المزدحمة قد يبتعد الطفل عن أهله في ثوانٍ. يراقب ChildTrack بث الكاميرا وينبّه عندما يبقى الطفل وحده.",
     c_b1: "درّبتُ نموذج YOLOv8 لكشف الطفل والبالغ على أكثر من 2,000 إطار بدقة تقارب 93٪", c_b2: "ByteTrack يحافظ على هوية كل شخص، ومنطق التجميع يربط الطفل بالبالغ", c_b3: "تنبيه عندما يبقى الطفل وحده أو يغادر مجموعته",
-    repo: "عرض المشروع ↗", alert: "⚠ طفل وحده · أُرسل تنبيه", more_h: "المزيد من المختبر",
+    repo: "عرض المشروع ↗", alert: "⚠ طفل وحده · أُرسل تنبيه", more_h: "مشاريع أخرى",
     e_path: "الخبرة والتعليم", path_h: "المسيرة <em>حتى الآن.</em>",
     e_contact: "تواصل", contact_h: "لنبنِ شيئًا <em>ذكيًا</em> معًا.",
     contact_p: "أبحث عن وظيفة مبتدئة في الذكاء الاصطناعي أو تعلّم الآلة أو البيانات، في الرياض أو عسير. البريد أسرع طريقة للتواصل معي.",
@@ -450,7 +464,7 @@
     lang = l; var d = l === "ar" ? AR : EN;
     nodes.forEach(function (n) { var k = n.dataset.i18n || n.dataset.i18nHtml, v = d[k] != null ? d[k] : EN[k]; if (n.dataset.i18nHtml) n.innerHTML = v; else n.textContent = v; });
     document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
-    $(".ar-name").textContent = l === "ar" ? "Shaden" : "شادن";
+    var an = $(".ar-name"), tn = [].filter.call(an.childNodes, function (n) { return n.nodeType === 3; })[0]; if (tn) tn.textContent = l === "ar" ? "Shaden" : "شادن"; else an.appendChild(document.createTextNode(l === "ar" ? "Shaden" : "شادن"));
     document.title = l === "ar" ? "شادن عبدالله · مطوّرة ذكاء اصطناعي" : "Shaden Abdullah · AI Developer";
     btn.classList.toggle("is-ar", l === "ar");
     btn.setAttribute("aria-label", l === "ar" ? "Switch language to English" : "Switch language to Arabic");
