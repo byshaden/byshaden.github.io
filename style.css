@@ -55,7 +55,7 @@ html[dir=rtl] em{font-family:inherit;font-style:normal}
 
 /* nav */
 .nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,box-shadow .4s}
-.nav.solid{background:rgba(243,220,221,.86);backdrop-filter:saturate(1.2) blur(12px);box-shadow:0 1px 0 rgba(59,14,30,.08)}
+.nav.solid{background:rgba(243,220,221,.86);-webkit-backdrop-filter:saturate(1.2) blur(12px);backdrop-filter:saturate(1.2) blur(12px);box-shadow:0 1px 0 rgba(59,14,30,.08)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;height:74px}
 .mark{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600}
 .mark-ar{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--berry);color:var(--pearl);font:700 22px/1 Ruqaa;padding-bottom:4px}
