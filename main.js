@@ -179,9 +179,12 @@
     if (!this.o.shared) x.clearRect(0, 0, c.width, c.height);
     var cur = null, moving = false;
     var mt = this.morph ? (now - morphStart) / MORPH_MS : 0;
+    /* the eye blinks: lids close to a line and open again, now and then twice */
+    var blink = 0;
+    if (this.morph && eyeC && WORDS[morphK].k === "eye" && mt > 1.15) { var bt = (now - morphStart - MORPH_MS * 1.15) % 2600, one = function (a) { return a > 0 && a < 380 ? Math.sin(Math.PI * a / 380) : 0; }; blink = Math.max(one(bt - 500), one(bt - 2050)); }
     for (var i = 0; i < P.length; i++) {
       var p = P[i];
-      if (this.morph && p.nx != null) { var u = Math.min(1, Math.max(0, (mt - p.dl) / (1 - 0.5))); var e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; var bow = Math.sin(Math.PI * e) * (LOW ? 10 : 18) * d0; p.tx = p.fx + (p.nx - p.fx) * e; p.ty = p.fy + (p.ny - p.fy) * e - bow; }
+      if (this.morph && p.nx != null) { var u = Math.min(1, Math.max(0, (mt - p.dl) / (1 - 0.5))); var e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; var bow = Math.sin(Math.PI * e) * (LOW ? 10 : 18) * d0; p.tx = p.fx + (p.nx - p.fx) * e; p.ty = p.fy + (p.ny - p.fy) * e - bow; if (blink && p.bl) { p.ty = eyeC.y + (p.ty - eyeC.y) * (1 - 0.94 * blink); p.y += (p.ty - p.y) * 0.6; } }
       if (this.o.drift) { p.tx += Math.sin(t / 3000 + p.ph) * 0.15 * d0 * dt; p.ty -= 0.12 * d0 * dt; if (p.ty < -5) { p.ty = c.height + 5; p.y = p.ty; } }
       if (force > 0) {
         var dx = p.x - mx, dy = p.y - my, dd = dx * dx + dy * dy;
@@ -281,13 +284,14 @@
     }
     return P;
   }
-  var morphOX = 0, morphOY = 0;
+  var morphOX = 0, morphOY = 0, eyeC = null;
   function buildMorph() {
     if (!heroField) return;
     var d0 = heroField.d, hr = heroField.size(), mb = $("#morph").getBoundingClientRect();
     var W = mb.width * d0, H = (mb.height - 56) * d0; morphOX = (mb.left - hr.left + heroField.pad) * d0; morphOY = (mb.top - hr.top + heroField.pad) * d0;
     morphSets = WORDS.map(function (it) { return shapeFit(it.k, W, H, d0).map(function (q) { return [q[0] + morphOX, q[1] + morphOY]; }); });
     netEdges = netEdges.map(function (e) { return [[e[0][0] + morphOX, e[0][1] + morphOY], [e[1][0] + morphOX, e[1][1] + morphOY]]; });
+    eyeC = { x: morphOX + W / 2, y: morphOY + H * 0.47, s: Math.min(W, H * 1.15) * 0.36 };
     var n = Math.max.apply(null, morphSets.map(function (a) { return a.length; })), c = heroField.c, old = heroField.parts;
     var cx0 = morphOX + W / 2, cy0 = morphOY + H * 0.47;
     heroField.parts = [];
@@ -321,6 +325,7 @@
       p.fx = p.nx != null ? p.nx : p.x; p.fy = p.ny != null ? p.ny : p.y;
       p.nx = q[0] + (extra ? (Math.random() - 0.5) * 2 * heroField.d : 0); p.ny = q[1] + (extra ? (Math.random() - 0.5) * 2 * heroField.d : 0);
       p.dl = (p.fx / W) * 0.35 + Math.random() * 0.15;
+      p.bl = 0; if (WORDS[morphK].k === "eye" && eyeC) { var ex = Math.abs(q[0] - eyeC.x), ey = Math.abs(q[1] - eyeC.y); if (ex < eyeC.s * 1.3 && ey < eyeC.s * 0.72) p.bl = 1; }
     });
     morphStart = performance.now(); heroField.morph = true;
     var cap = $("#mcap"); cap.style.opacity = 0;
