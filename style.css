@@ -506,3 +506,7 @@ body{background:var(--vel),var(--blush)}
 .path{position:relative;padding-bottom:clamp(260px,32vh,340px)}
 .path>.wrap{position:relative;z-index:3}
 .path::after{content:"";position:absolute;left:0;right:0;bottom:-150px;height:530px;background:url(tex/blend-berry.jpg) 0 0/512px 530px repeat-x;-webkit-mask-image:linear-gradient(transparent 0,#000 16%,#000 73%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 16%,#000 73%,transparent 100%);pointer-events:none;z-index:2}
+/* availability dot: berry core with a soft rose glow that breathes */
+.pulse{background:var(--berry)!important;box-shadow:0 0 0 3px rgba(234,184,178,.85),0 0 10px 4px rgba(184,96,95,.45);animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 3px rgba(234,184,178,.7),0 0 6px 2px rgba(184,96,95,.3)}50%{box-shadow:0 0 0 4px rgba(234,184,178,1),0 0 16px 6px rgba(184,96,95,.6)}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
