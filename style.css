@@ -490,12 +490,13 @@ html[dir] .ar-name.dusted{clip-path:none;animation:none}
 @media(max-width:560px){.mail{font-size:clamp(22px,6.6vw,30px)}}
 
 /* ---------- velvet suede surface: same colours, soft-light texture only (grey maps average to 50%, so the hue stays) ---------- */
-:root{--vel:url(tex/velvet-fine.jpg) 0 0/512px 512px,url(tex/velvet-light.jpg) 0 0/1600px 1600px;--velb:soft-light,soft-light,normal}
-body{background:var(--vel),var(--blush);background-blend-mode:var(--velb)}
-.hero{background:var(--vel),radial-gradient(90% 80% at 80% 45%,var(--pearl) 0,var(--blush) 60%,var(--blush-2) 100%);background-blend-mode:var(--velb)}
-:root{--veld:url(tex/velvet-fine-dark.jpg) 0 0/512px 512px,url(tex/velvet-light.jpg) 0 0/1600px 1600px}
+/* the texture is a transparent layer of light and shade over the colour; no blend modes, so every browser (Safari included) shows the same thing */
+:root{--vel:url(tex/suede-light.webp) 0 0/1024px 1024px}
+body{background:var(--vel),var(--blush)}
+.hero{background:var(--vel),radial-gradient(90% 80% at 80% 45%,var(--pearl) 0,var(--blush) 60%,var(--blush-2) 100%)}
+:root{--veld:url(tex/suede-dark.webp) 0 0/1024px 1024px}
 /* berry grounds: same berry, a softer nap and the same light */
-.contact,.ticker,.card.dark,.tl.now{background:var(--veld),var(--berry);background-blend-mode:var(--velb)}
+.contact,.ticker,.card.dark,.tl.now{background:var(--veld),var(--berry)}
 .grain{display:none}
 /* one background for the whole page: the blush suede runs through every section; only the berry contact keeps its colour */
 .bring,.path{background:none}
