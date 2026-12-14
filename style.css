@@ -488,7 +488,8 @@ html[dir] .ar-name.dusted{clip-path:none;animation:none}
 /* ---------- velvet suede surface: same colours, soft-light texture only (grey maps average to 50%, so the hue stays) ---------- */
 :root{--vel:url(tex/velvet-fine.jpg) 0 0/512px 512px,url(tex/velvet-light.jpg) 0 0/1600px 1600px;--velb:soft-light,soft-light,normal}
 body{background:var(--vel),var(--blush);background-blend-mode:var(--velb)}
-.bring,.path{background:var(--vel),var(--pearl);background-blend-mode:var(--velb)}
+/* near-white pearl: soft-light barely shows on it, so the same nap and light are laid in as gentle shade (multiply with near-white grey keeps the hue) */
+.bring,.path{background:url(tex/velvet-fine-pearl.jpg) 0 0/512px 512px,url(tex/velvet-light-pearl.jpg) 0 0/1600px 1600px,var(--pearl);background-blend-mode:multiply,multiply,normal}
 .hero{background:var(--vel),radial-gradient(90% 80% at 80% 45%,var(--pearl) 0,var(--blush) 60%,var(--blush-2) 100%);background-blend-mode:var(--velb)}
 :root{--veld:url(tex/velvet-fine-dark.jpg) 0 0/512px 512px,url(tex/velvet-light.jpg) 0 0/1600px 1600px}
 /* berry grounds: same berry, a softer nap and the same light */
