@@ -99,7 +99,9 @@
 
   /* ---------- pearl dust: the Arabic name, and the contact field ---------- */
   var COLS = ["#b8605f", "#b8605f", "#c97f78", "#97393f", "#eab8b2", "#fff8f5"];
-  var dpr = Math.min(2, devicePixelRatio || 1);
+  var LOW = matchMedia("(pointer: coarse)").matches || innerWidth < 760;
+  var dpr = Math.min(LOW ? 1.5 : 2, devicePixelRatio || 1);
+  function byColor(a) { return a.sort(function (p, q) { return p.c < q.c ? -1 : p.c > q.c ? 1 : 0; }); }
   function Field(canvas, host, opts) {
     this.c = canvas; this.x = canvas.getContext("2d"); this.host = host; this.o = opts || {}; this.parts = []; this.m = { x: -1e4, y: -1e4 }; this.vis = true;
     var self = this;
@@ -107,7 +109,7 @@
     host.addEventListener("pointerleave", function () { self.m.x = self.m.y = -1e4; });
     new IntersectionObserver(function (es) { self.vis = es[0].isIntersecting; }).observe(host);
   }
-  Field.prototype.size = function () { var r = this.host.getBoundingClientRect(); this.c.width = r.width * dpr; this.c.height = r.height * dpr; return r; };
+  Field.prototype.size = function () { var r = this.host.getBoundingClientRect(); if (!this.o.shared) { this.c.width = r.width * dpr; this.c.height = r.height * dpr; } return r; };
   Field.prototype.fromText = function (el) {
     var hr = this.size(); el.classList.remove("dusted");
     var range = document.createRange(); range.selectNodeContents(el);
@@ -117,21 +119,24 @@
     x.font = cs.fontStyle + " " + cs.fontWeight + " " + parseFloat(cs.fontSize) * dpr + "px " + cs.fontFamily; x.textBaseline = "middle"; x.fillStyle = "#000";
     var ar = /[؀-ۿ]/.test(el.textContent);
     if (ar) { x.direction = "rtl"; x.textAlign = "right"; x.fillText(el.textContent, w - 10 * dpr, h / 2); } else { x.direction = "ltr"; x.textAlign = "left"; x.fillText(el.textContent, 0, h / 2); }
-    var d = x.getImageData(0, 0, w, h).data, step = Math.max(2, Math.round(2.3 * dpr)), pts = [];
+    var d = x.getImageData(0, 0, w, h).data, step = Math.max(2, Math.round((LOW ? 2.9 : 2.3) * dpr)), pts = [];
     for (var yy = 0; yy < h; yy += step) for (var xx = 0; xx < w; xx += step) if (d[(yy * w + xx) * 4 + 3] > 140) pts.push([xx, yy]);
     var ox = (tr.left - hr.left) * dpr, oy = (tr.top - pad - hr.top) * dpr, old = this.parts, c = this.c;
     this.parts = pts.map(function (q, i) { var p0 = old[i]; return { tx: ox + q[0], ty: oy + q[1], x: p0 ? p0.x : Math.random() * c.width, y: p0 ? p0.y : Math.random() * c.height, vx: 0, vy: 0, c: COLS[(Math.random() * COLS.length) | 0], r: (Math.random() * 0.6 + 1.2) * dpr }; });
+    byColor(this.parts);
     el.classList.add("dusted");
   };
   Field.prototype.drift = function (n) {
     var r = this.size(), c = this.c;
     this.parts = []; for (var i = 0; i < n; i++) { var x = Math.random() * c.width, y = Math.random() * c.height; this.parts.push({ tx: x, ty: y, x: x, y: y, vx: 0, vy: 0, ph: Math.random() * 6.28, c: i % 5 ? "rgba(234,184,178,.55)" : "rgba(255,248,245,.8)", r: (Math.random() * 1.4 + 0.6) * dpr }); }
+    byColor(this.parts);
     this.o.drift = true;
   };
   Field.prototype.step = function (t) {
     if (!this.vis) return;
     var x = this.x, c = this.c, mx = this.m.x * dpr, my = this.m.y * dpr, R = 90 * dpr, P = this.parts;
-    x.clearRect(0, 0, c.width, c.height);
+    if (!this.o.shared) x.clearRect(0, 0, c.width, c.height);
+    var cur = null;
     var mt = this.morph ? (performance.now() - morphStart) / MORPH_MS : 0;
     for (var i = 0; i < P.length; i++) {
       var p = P[i];
@@ -140,8 +145,10 @@
       var dx = p.x - mx, dy = p.y - my, dd = dx * dx + dy * dy;
       if (dd < R * R) { var dist = Math.sqrt(dd) + 1, f = (1 - dist / R) * 6; p.vx += dx / dist * f; p.vy += dy / dist * f; }
       p.vx += (p.tx - p.x) * 0.06; p.vy += (p.ty - p.y) * 0.06; p.vx *= 0.8; p.vy *= 0.8; p.x += p.vx; p.y += p.vy;
-      x.fillStyle = p.c; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.283); x.fill();
+      if (p.c !== cur) { if (cur !== null) x.fill(); cur = p.c; x.fillStyle = cur; x.beginPath(); }
+      x.moveTo(p.x + p.r, p.y); x.arc(p.x, p.y, p.r, 0, 6.283);
     }
+    if (cur !== null) x.fill();
     if (this.pulse) this.pulse(x, t);
   };
 
@@ -157,7 +164,7 @@
   ];
   var morphSets = [], morphK = 0, morphTimer = null, netEdges = [], pulses = [];
   function shapePoints(kind, W, H) {
-    var P = [], cx = W / 2, cy = H * 0.47, s = Math.min(W, H * 1.15) * 0.36, st = Math.max(2.6, 3.1 * dpr);
+    var P = [], cx = W / 2, cy = H * 0.47, s = Math.min(W, H * 1.15) * 0.36, st = Math.max(2.6, (LOW ? 3.7 : 3.1) * dpr);
     function disc(x, y, r) { for (var yy = -r; yy <= r; yy += st) for (var xx = -r; xx <= r; xx += st) if (xx * xx + yy * yy <= r * r) P.push([x + xx, y + yy]); }
     function ring(x, y, r, th) { var n = Math.ceil(2 * Math.PI * r / st); for (var t = 0; t < th; t += st * 0.8) for (var i = 0; i < n; i++) { var a = i / n * 6.283; P.push([x + Math.cos(a) * (r + t), y + Math.sin(a) * (r + t)]); } }
     function line(x1, y1, x2, y2, gap) { var d = Math.hypot(x2 - x1, y2 - y1), n = Math.max(1, Math.floor(d / (gap || st))); for (var i = 0; i <= n; i++) P.push([x1 + (x2 - x1) * i / n, y1 + (y2 - y1) * i / n]); }
@@ -226,6 +233,7 @@
     var n = Math.max.apply(null, morphSets.map(function (a) { return a.length; })), c = heroField.c, old = heroField.parts;
     heroField.parts = [];
     for (var i = 0; i < n; i++) { var p0 = old[i]; heroField.parts.push({ tx: 0, ty: 0, x: p0 ? p0.x : Math.random() * c.width, y: p0 ? p0.y : Math.random() * c.height, vx: 0, vy: 0, c: COLS[(Math.random() * COLS.length) | 0], r: (Math.random() * 0.6 + 1.1) * dpr }); }
+    byColor(heroField.parts);
     heroField.pulse = drawPulses;
     morphTo(morphK);
   }
@@ -269,8 +277,7 @@
   var heroField = null, contactField = null, nameField = null;
   if (!reduced) {
     heroField = new Field($("#dust"), hero);
-    var nc = document.createElement("canvas"); nc.id = "dustName"; nc.setAttribute("aria-hidden", "true"); hero.insertBefore(nc, $("#dust"));
-    nameField = new Field(nc, hero);
+    nameField = new Field($("#dust"), hero, { shared: true });
     contactField = new Field($("#dust2"), $("#contact"));
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
       setTimeout(function () { buildMorph(); startMorph(); nameField.fromText($(".ar-name")); contactField.drift(innerWidth < 700 ? 70 : 160); requestAnimationFrame(function loop(t) { heroField.step(t); nameField.step(t); contactField.step(t); requestAnimationFrame(loop); }); }, 250);
