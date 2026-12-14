@@ -87,7 +87,7 @@ html[dir=rtl] .ar-name{font-family:var(--serif);font-style:italic;font-weight:40
 .proof div{display:grid;gap:2px}
 .proof dt{margin:0}
 .proof b{font:400 40px/1 var(--serif);font-style:italic;color:var(--rose-ink);font-variant-numeric:tabular-nums}
-.proof dd{margin:0;font-size:13px;color:var(--ink-2);max-width:16ch}
+.proof dd{margin:0;font-size:13px;color:var(--ink-2);max-width:19ch}
 
 .showcase{position:relative;height:min(640px,70svh);perspective:1400px}
 .sc{position:absolute;transition:transform 1s var(--ease);will-change:transform}
@@ -481,3 +481,4 @@ html[dir=rtl] .card .fig{justify-content:flex-start}
 @keyframes ftype{0%,60%,100%{opacity:.25}30%{opacity:1}}
 @keyframes fglow{50%{stroke-width:6;stroke:rgba(234,184,178,.4)}}
 @media (prefers-reduced-motion:reduce){.fig *{animation:none!important;transition:none!important}.fig .f-dot{display:none}}
+@media(max-width:560px){.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px}.proof b{font-size:30px}.proof dd{font-size:12.5px}}
