@@ -99,58 +99,87 @@
 
   /* ---------- pearl dust: the Arabic name, and the contact field ---------- */
   var COLS = ["#b8605f", "#b8605f", "#c97f78", "#97393f", "#eab8b2", "#fff8f5"];
-  var LOW = matchMedia("(pointer: coarse)").matches || innerWidth < 760;
-  var dpr = LOW ? 1 : Math.min(2, devicePixelRatio || 1);
-  function cap(a, n) { if (a.length <= n) return a; var k = a.length / n, o = []; for (var i = 0; i < n; i++) o.push(a[Math.floor(i * k)]); return o; }
+  var COARSE = matchMedia("(pointer: coarse)").matches;
+  var LOW = COARSE || innerWidth < 760;
+  var DPR = devicePixelRatio || 1;
+  var dpr = LOW ? 1 : Math.min(2, DPR);
+  var SHARP = Math.min(2, DPR); /* small canvases on phones render at retina sharpness */
+  /* random subsample: a strided pick of a grid makes moire stripes */
+  function cap(a, n) { if (a.length <= n) return a; a = a.slice(); for (var i = 0; i < n; i++) { var j = i + ((Math.random() * (a.length - i)) | 0), t = a[i]; a[i] = a[j]; a[j] = t; } return a.slice(0, n); }
   function byColor(a) { return a.sort(function (p, q) { return p.c < q.c ? -1 : p.c > q.c ? 1 : 0; }); }
   function Field(canvas, host, opts) {
     this.c = canvas; this.x = canvas.getContext("2d"); this.host = host; this.o = opts || {}; this.parts = []; this.m = { x: -1e4, y: -1e4 }; this.vis = true;
+    this.d = this.o.d || dpr; this.pad = this.o.pad || 0; this.mt = 0; this.touch = false; this.kick = false; this.lt = 0;
     var self = this;
-    host.addEventListener("pointermove", function (e) { var r = host.getBoundingClientRect(); self.m.x = e.clientX - r.left; self.m.y = e.clientY - r.top; });
-    host.addEventListener("pointerleave", function () { self.m.x = self.m.y = -1e4; });
+    function at(e) { var r = host.getBoundingClientRect(); self.m.x = e.clientX - r.left + self.pad; self.m.y = e.clientY - r.top + self.pad; self.mt = performance.now(); self.touch = e.pointerType !== "mouse"; }
+    host.addEventListener("pointermove", at, { passive: true });
+    host.addEventListener("pointerdown", function (e) { at(e); if (self.touch) self.kick = true; }, { passive: true });
+    host.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") self.m.x = self.m.y = -1e4; });
     new IntersectionObserver(function (es) { self.vis = es[0].isIntersecting; }).observe(host);
   }
-  Field.prototype.size = function () { var r = this.host.getBoundingClientRect(); if (!this.o.shared) { this.c.width = r.width * dpr; this.c.height = r.height * dpr; } return r; };
+  Field.prototype.size = function () { var r = this.host.getBoundingClientRect(); if (!this.o.shared) { this.c.width = Math.round((r.width + this.pad * 2) * this.d); this.c.height = Math.round((r.height + this.pad * 2) * this.d); } return r; };
   Field.prototype.fromText = function (el) {
-    var hr = this.size(); el.classList.remove("dusted");
-    var range = document.createRange(); range.selectNodeContents(el);
+    var d0 = this.d, hr = this.size(); el.classList.remove("dusted");
+    var range = document.createRange(), tn = [].filter.call(el.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); })[0]; if (!tn) return; range.selectNodeContents(tn);
     var tr = range.getBoundingClientRect(), cs = getComputedStyle(el); if (!tr.width) return;
-    var pad = tr.height * 0.4, w = Math.ceil((tr.width + 20) * dpr), h = Math.ceil((tr.height + pad * 2) * dpr);
-    var o = document.createElement("canvas"); o.width = w; o.height = h; var x = o.getContext("2d");
-    x.font = cs.fontStyle + " " + cs.fontWeight + " " + parseFloat(cs.fontSize) * dpr + "px " + cs.fontFamily; x.textBaseline = "middle"; x.fillStyle = "#000";
-    var ar = /[؀-ۿ]/.test(el.textContent);
-    if (ar) { x.direction = "rtl"; x.textAlign = "right"; x.fillText(el.textContent, w - 10 * dpr, h / 2); } else { x.direction = "ltr"; x.textAlign = "left"; x.fillText(el.textContent, 0, h / 2); }
-    var d = x.getImageData(0, 0, w, h).data, step = Math.max(2, Math.round((LOW ? 3 : 2.3) * dpr)), pts = [];
-    for (var yy = 0; yy < h; yy += step) for (var xx = 0; xx < w; xx += step) if (d[(yy * w + xx) * 4 + 3] > 140) pts.push([xx, yy]);
-    if (LOW) pts = cap(pts, 600);
-    var ox = (tr.left - hr.left) * dpr, oy = (tr.top - pad - hr.top) * dpr, old = this.parts, c = this.c;
-    this.parts = pts.map(function (q, i) { var p0 = old[i]; return { tx: ox + q[0], ty: oy + q[1], x: p0 ? p0.x : Math.random() * c.width, y: p0 ? p0.y : Math.random() * c.height, vx: 0, vy: 0, c: COLS[(Math.random() * COLS.length) | 0], r: (Math.random() * 0.6 + 1.2) * dpr }; });
+    var tp = tr.height * 0.4, w = Math.ceil((tr.width + 20) * d0), h = Math.ceil((tr.height + tp * 2) * d0);
+    var o = document.createElement("canvas"); o.width = w; o.height = h; var x = o.getContext("2d", { willReadFrequently: true });
+    x.font = cs.fontStyle + " " + cs.fontWeight + " " + parseFloat(cs.fontSize) * d0 + "px " + cs.fontFamily; x.textBaseline = "middle"; x.fillStyle = "#000";
+    var txt = tn.textContent.trim(), ar = /[؀-ۿ]/.test(txt);
+    if (ar) { x.direction = "rtl"; x.textAlign = "right"; x.fillText(txt, w - 10 * d0, h / 2); } else { x.direction = "ltr"; x.textAlign = "left"; x.fillText(txt, 0, h / 2); }
+    var dd = x.getImageData(0, 0, w, h).data, st = Math.max(2, Math.round((LOW ? 1.6 : 2.3) * d0)), pts = [];
+    /* jittered (stippled) sampling: one random point per cell, so the name reads as ink, not a dot grid */
+    for (var yy = 0; yy < h; yy += st) for (var xx = 0; xx < w; xx += st) {
+      var sx = LOW ? Math.min(w - 1, xx + ((Math.random() * st * 0.7) | 0)) : xx, sy = LOW ? Math.min(h - 1, yy + ((Math.random() * st * 0.7) | 0)) : yy;
+      if (dd[(sy * w + sx) * 4 + 3] > 140) pts.push([sx, sy]);
+    }
+    if (LOW) pts = cap(pts, 1100);
+    var ox = (tr.left - hr.left + this.pad) * d0, oy = (tr.top - tp - hr.top + this.pad) * d0, old = this.parts, CW = this.c.width, CH = this.c.height;
+    this.parts = pts.map(function (q, i) {
+      var p0 = old[i], tx = ox + q[0], ty = oy + q[1];
+      /* phones: grains rise a little into place instead of flying in from everywhere */
+      var sx0 = p0 ? p0.x : LOW ? tx + (Math.random() - 0.5) * 10 * d0 : Math.random() * CW, sy0 = p0 ? p0.y : LOW ? ty + (8 + Math.random() * 18) * d0 : Math.random() * CH;
+      return { tx: tx, ty: ty, x: sx0, y: sy0, vx: 0, vy: 0, c: COLS[(Math.random() * COLS.length) | 0], r: (LOW ? Math.random() * 0.35 + 0.65 : Math.random() * 0.6 + 1.2) * d0 };
+    });
     byColor(this.parts);
     el.classList.add("dusted");
   };
   Field.prototype.drift = function (n) {
-    var r = this.size(), c = this.c;
-    this.parts = []; for (var i = 0; i < n; i++) { var x = Math.random() * c.width, y = Math.random() * c.height; this.parts.push({ tx: x, ty: y, x: x, y: y, vx: 0, vy: 0, ph: Math.random() * 6.28, c: i % 5 ? "rgba(234,184,178,.55)" : "rgba(255,248,245,.8)", r: (Math.random() * 1.4 + 0.6) * dpr }); }
+    var r = this.size(), c = this.c, d0 = this.d;
+    this.parts = []; for (var i = 0; i < n; i++) { var x = Math.random() * c.width, y = Math.random() * c.height; this.parts.push({ tx: x, ty: y, x: x, y: y, vx: 0, vy: 0, ph: Math.random() * 6.28, c: i % 5 ? "rgba(234,184,178,.55)" : "rgba(255,248,245,.8)", r: (Math.random() * 1.4 + 0.6) * d0 }); }
     byColor(this.parts);
     this.o.drift = true;
   };
   Field.prototype.step = function (t) {
+    /* time-based: same feel at 120, 60 or a throttled 30 fps (iOS Low Power Mode) */
+    var dt = this.lt ? Math.min(2.5, Math.max(0.5, (t - this.lt) / 16.67)) : 1; this.lt = t;
     if (!this.vis) return;
-    var x = this.x, c = this.c, mx = this.m.x * dpr, my = this.m.y * dpr, R = 90 * dpr, P = this.parts;
+    var d0 = this.d, x = this.x, c = this.c, mx = this.m.x * d0, my = this.m.y * d0, R = (this.touch ? 70 : 90) * d0, P = this.parts;
+    /* a finger is not a hovering mouse: its push fades out by itself instead of staying where the touch ended */
+    var now = performance.now(), force = 6;
+    if (this.touch) { var age = now - this.mt; force = age > 450 ? 0 : 5 * (1 - age / 450); }
+    var kick = this.kick; this.kick = false;
+    /* a settled field (the name, once formed) is not redrawn until a touch or the mouse wakes it */
+    if (this.still && !this.o.shared && !kick && !(force > 0 && this.m.x > -1e3) && !this.morph && !this.o.drift) return;
+    var damp = Math.pow(0.8, dt), kk = 0.06 * dt;
     if (!this.o.shared) x.clearRect(0, 0, c.width, c.height);
-    var cur = null;
-    var mt = this.morph ? (performance.now() - morphStart) / MORPH_MS : 0;
+    var cur = null, moving = false;
+    var mt = this.morph ? (now - morphStart) / MORPH_MS : 0;
     for (var i = 0; i < P.length; i++) {
       var p = P[i];
-      if (this.morph && p.nx != null) { var u = Math.min(1, Math.max(0, (mt - p.dl) / (1 - 0.5))); var e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; var bow = Math.sin(Math.PI * e) * 18 * dpr; p.tx = p.fx + (p.nx - p.fx) * e; p.ty = p.fy + (p.ny - p.fy) * e - bow; }
-      if (this.o.drift) { p.tx += Math.sin(t / 3000 + p.ph) * 0.15 * dpr; p.ty -= 0.12 * dpr; if (p.ty < -5) { p.ty = c.height + 5; p.y = p.ty; } }
-      var dx = p.x - mx, dy = p.y - my, dd = dx * dx + dy * dy;
-      if (dd < R * R) { var dist = Math.sqrt(dd) + 1, f = (1 - dist / R) * 6; p.vx += dx / dist * f; p.vy += dy / dist * f; }
-      p.vx += (p.tx - p.x) * 0.06; p.vy += (p.ty - p.y) * 0.06; p.vx *= 0.8; p.vy *= 0.8; p.x += p.vx; p.y += p.vy;
+      if (this.morph && p.nx != null) { var u = Math.min(1, Math.max(0, (mt - p.dl) / (1 - 0.5))); var e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; var bow = Math.sin(Math.PI * e) * (LOW ? 10 : 18) * d0; p.tx = p.fx + (p.nx - p.fx) * e; p.ty = p.fy + (p.ny - p.fy) * e - bow; }
+      if (this.o.drift) { p.tx += Math.sin(t / 3000 + p.ph) * 0.15 * d0 * dt; p.ty -= 0.12 * d0 * dt; if (p.ty < -5) { p.ty = c.height + 5; p.y = p.ty; } }
+      if (force > 0) {
+        var dx = p.x - mx, dy = p.y - my, dd = dx * dx + dy * dy;
+        if (dd < R * R) { var dist = Math.sqrt(dd) + 1, f = (1 - dist / R) * force * dt + (kick ? (1 - dist / R) * 9 * d0 : 0); p.vx += dx / dist * f; p.vy += dy / dist * f; }
+      }
+      p.vx += (p.tx - p.x) * kk; p.vy += (p.ty - p.y) * kk; p.vx *= damp; p.vy *= damp; p.x += p.vx * dt; p.y += p.vy * dt;
+      var ex = p.tx - p.x, ey = p.ty - p.y; if (ex * ex + ey * ey > 0.04 || p.vx * p.vx + p.vy * p.vy > 0.0004) moving = true;
       if (p.c !== cur) { if (cur !== null) x.fill(); cur = p.c; x.fillStyle = cur; x.beginPath(); }
-      x.moveTo(p.x + p.r, p.y); x.arc(p.x, p.y, p.r, 0, 6.283);
+      if (LOW) x.rect(p.x - p.r, p.y - p.r, p.r * 2, p.r * 2); else { x.moveTo(p.x + p.r, p.y); x.arc(p.x, p.y, p.r, 0, 6.283); }
     }
     if (cur !== null) x.fill();
+    this.still = !moving;
     if (this.pulse) this.pulse(x, t);
   };
 
@@ -165,19 +194,32 @@
     { k: "att", cap: { en: "Language models", ar: "النماذج اللغوية" } }
   ];
   var morphSets = [], morphK = 0, morphTimer = null, netEdges = [], pulses = [];
-  function shapePoints(kind, W, H) {
-    var P = [], cx = W / 2, cy = H * 0.47, s = Math.min(W, H * 1.15) * 0.36, st = Math.max(2.6, (LOW ? 4 : 3.1) * dpr);
-    function disc(x, y, r) { for (var yy = -r; yy <= r; yy += st) for (var xx = -r; xx <= r; xx += st) if (xx * xx + yy * yy <= r * r) P.push([x + xx, y + yy]); }
+  /* phones: draw each scene at the spacing that fits the particle budget, so the whole drawing stays intact instead of losing random pieces */
+  function shapeFit(kind, W, H, d0) {
+    var st = Math.max(2.6, 3.1 * d0), P = shapePoints(kind, W, H, st), k = 0;
+    while (LOW && P.length > 900 && k++ < 5) { st *= Math.sqrt(P.length / 900) * 1.03; P = shapePoints(kind, W, H, st); }
+    if (!LOW) return P;
+    P = P.map(function (q) { return [q[0] + (Math.random() - 0.5) * st * 0.3, q[1] + (Math.random() - 0.5) * st * 0.3]; });
+    return cap(P, 900);
+  }
+  function shapePoints(kind, W, H, st) {
+    var P = [], cx = W / 2, cy = H * 0.47, s = Math.min(W, H * 1.15) * 0.36;
+    function disc(x, y, r) {
+      /* phones: a sunflower spiral, so small dots stay round instead of turning into little squares */
+      if (LOW) { var n = Math.max(5, Math.round(Math.PI * r * r / (st * st * 0.75))); for (var i = 0; i < n; i++) { var rr = r * Math.sqrt((i + 0.5) / n), a = i * 2.39996; P.push([x + Math.cos(a) * rr, y + Math.sin(a) * rr]); } return; }
+      for (var yy = -r; yy <= r; yy += st) for (var xx = -r; xx <= r; xx += st) if (xx * xx + yy * yy <= r * r) P.push([x + xx, y + yy]);
+    }
     function ring(x, y, r, th) { var n = Math.ceil(2 * Math.PI * r / st); for (var t = 0; t < th; t += st * 0.8) for (var i = 0; i < n; i++) { var a = i / n * 6.283; P.push([x + Math.cos(a) * (r + t), y + Math.sin(a) * (r + t)]); } }
     function line(x1, y1, x2, y2, gap) { var d = Math.hypot(x2 - x1, y2 - y1), n = Math.max(1, Math.floor(d / (gap || st))); for (var i = 0; i <= n; i++) P.push([x1 + (x2 - x1) * i / n, y1 + (y2 - y1) * i / n]); }
     function rect(x, y, w, h, th) { for (var t = 0; t < th; t += st * 0.8) { line(x + t, y + t, x + w - t, y + t); line(x + w - t, y + t, x + w - t, y + h - t); line(x + w - t, y + h - t, x + t, y + h - t); line(x + t, y + h - t, x + t, y + t); } }
     function box(x, y, w, h) { for (var yy = 0; yy < h; yy += st) for (var xx = 0; xx < w; xx += st) P.push([x + xx, y + yy]); }
     if (kind === "net") {
-      var L = [4, 6, 6, 3], xs = [-1.25, -0.42, 0.42, 1.25], nodes = [];
-      L.forEach(function (n, li) { var col = []; for (var i = 0; i < n; i++) { var y = cy + (i - (n - 1) / 2) * s * 0.36; col.push([cx + xs[li] * s, y]); } nodes.push(col); });
+      /* phones: a smaller network so every connection reads as a line, not as loose dots */
+      var L = LOW ? [3, 4, 4, 2] : [4, 6, 6, 3], xs = [-1.25, -0.42, 0.42, 1.25], nodes = [], eg = LOW ? 1.5 : 3.4;
+      L.forEach(function (n, li) { var col = []; for (var i = 0; i < n; i++) { var y = cy + (i - (n - 1) / 2) * s * (LOW ? 0.5 : 0.36); col.push([cx + xs[li] * s, y]); } nodes.push(col); });
       netEdges = [];
-      for (var li = 0; li < 3; li++) nodes[li].forEach(function (a) { nodes[li + 1].forEach(function (b) { line(a[0], a[1], b[0], b[1], st * 3.4); netEdges.push([a, b]); }); });
-      nodes.forEach(function (col) { col.forEach(function (q) { disc(q[0], q[1], s * 0.075); }); });
+      for (var li = 0; li < 3; li++) nodes[li].forEach(function (a) { nodes[li + 1].forEach(function (b) { line(a[0], a[1], b[0], b[1], st * eg); netEdges.push([a, b]); }); });
+      nodes.forEach(function (col) { col.forEach(function (q) { disc(q[0], q[1], s * (LOW ? 0.09 : 0.075)); }); });
     } else if (kind === "ml") {
       /* two classes and the boundary a model learns between them */
       var seed = 7; function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
@@ -223,18 +265,24 @@
       for (var k = 0; k < 3; k++) line(cx - tot / 2, ry + k * st * 0.9, cx - tot / 2 + rw, ry + k * st * 0.9);
       box(cx - tot / 2 + rw + s * 0.06, ry - st, st * 2.2, st * 4);
     }
-    return LOW ? cap(P, 900) : P;
+    return P;
   }
   var morphOX = 0, morphOY = 0;
   function buildMorph() {
     if (!heroField) return;
-    var hr = heroField.size(), mb = $("#morph").getBoundingClientRect();
-    var W = mb.width * dpr, H = (mb.height - 56) * dpr; morphOX = (mb.left - hr.left) * dpr; morphOY = (mb.top - hr.top) * dpr;
-    morphSets = WORDS.map(function (it) { return shapePoints(it.k, W, H).map(function (q) { return [q[0] + morphOX, q[1] + morphOY]; }); });
+    var d0 = heroField.d, hr = heroField.size(), mb = $("#morph").getBoundingClientRect();
+    var W = mb.width * d0, H = (mb.height - 56) * d0; morphOX = (mb.left - hr.left + heroField.pad) * d0; morphOY = (mb.top - hr.top + heroField.pad) * d0;
+    morphSets = WORDS.map(function (it) { return shapeFit(it.k, W, H, d0).map(function (q) { return [q[0] + morphOX, q[1] + morphOY]; }); });
     netEdges = netEdges.map(function (e) { return [[e[0][0] + morphOX, e[0][1] + morphOY], [e[1][0] + morphOX, e[1][1] + morphOY]]; });
     var n = Math.max.apply(null, morphSets.map(function (a) { return a.length; })), c = heroField.c, old = heroField.parts;
+    var cx0 = morphOX + W / 2, cy0 = morphOY + H * 0.47;
     heroField.parts = [];
-    for (var i = 0; i < n; i++) { var p0 = old[i]; heroField.parts.push({ tx: 0, ty: 0, x: p0 ? p0.x : Math.random() * c.width, y: p0 ? p0.y : Math.random() * c.height, vx: 0, vy: 0, c: COLS[(Math.random() * COLS.length) | 0], r: (Math.random() * 0.6 + 1.1) * dpr }); }
+    for (var i = 0; i < n; i++) {
+      var p0 = old[i], a = Math.random() * 6.283, rr = Math.sqrt(Math.random()) * 26 * d0;
+      /* phones: first load blooms out of the ring's centre instead of starting scattered over the screen */
+      var sx = p0 ? p0.x : LOW ? cx0 + Math.cos(a) * rr : Math.random() * c.width, sy = p0 ? p0.y : LOW ? cy0 + Math.sin(a) * rr : Math.random() * c.height;
+      heroField.parts.push({ tx: sx, ty: sy, x: sx, y: sy, vx: 0, vy: 0, c: COLS[(Math.random() * COLS.length) | 0], r: (LOW ? Math.random() * 0.45 + 0.8 : Math.random() * 0.6 + 1.1) * d0 });
+    }
     byColor(heroField.parts);
     heroField.pulse = drawPulses;
     morphTo(morphK);
@@ -245,8 +293,8 @@
     pulses = pulses.filter(function (p) {
       p.t += p.v; if (p.t > 1) return false;
       var X = p.e[0][0] + (p.e[1][0] - p.e[0][0]) * p.t, Y = p.e[0][1] + (p.e[1][1] - p.e[0][1]) * p.t;
-      x.fillStyle = "rgba(151,57,63,.25)"; x.beginPath(); x.arc(X, Y, 7 * dpr, 0, 6.283); x.fill();
-      x.fillStyle = "#97393f"; x.beginPath(); x.arc(X, Y, 3 * dpr, 0, 6.283); x.fill();
+      x.fillStyle = "rgba(151,57,63,.25)"; x.beginPath(); x.arc(X, Y, 7 * heroField.d, 0, 6.283); x.fill();
+      x.fillStyle = "#97393f"; x.beginPath(); x.arc(X, Y, 3 * heroField.d, 0, 6.283); x.fill();
       return true;
     });
   }
@@ -257,7 +305,7 @@
     heroField.parts.forEach(function (p, i) {
       var q = set[i % set.length], extra = i >= set.length;
       p.fx = p.nx != null ? p.nx : p.x; p.fy = p.ny != null ? p.ny : p.y;
-      p.nx = q[0] + (extra ? (Math.random() - 0.5) * 2 * dpr : 0); p.ny = q[1] + (extra ? (Math.random() - 0.5) * 2 * dpr : 0);
+      p.nx = q[0] + (extra ? (Math.random() - 0.5) * 2 * heroField.d : 0); p.ny = q[1] + (extra ? (Math.random() - 0.5) * 2 * heroField.d : 0);
       p.dl = (p.fx / W) * 0.35 + Math.random() * 0.15;
     });
     morphStart = performance.now(); heroField.morph = true;
@@ -277,14 +325,23 @@
   tickers();
 
   var heroField = null, contactField = null, nameField = null;
+  function ownCanvas(parent, pad) { var cv = document.createElement("canvas"); cv.className = "pdust"; cv.setAttribute("aria-hidden", "true"); cv.style.cssText = "left:" + -pad + "px;top:" + -pad + "px;width:calc(100% + " + pad * 2 + "px);height:calc(100% + " + pad * 2 + "px)"; parent.insertBefore(cv, parent.firstChild); return cv; }
   if (!reduced) {
-    heroField = new Field($("#dust"), hero);
-    nameField = new Field($("#dust"), hero, { shared: true });
+    if (LOW) {
+      /* phones: the morph and the name each get a small canvas at retina sharpness, the big hero canvas is not drawn */
+      $("#dust").style.display = "none";
+      heroField = new Field(ownCanvas($("#morph"), 0), $("#morph"), { d: SHARP });
+      nameField = new Field(ownCanvas($(".ar-name"), 22), $(".ar-name"), { d: SHARP, pad: 22 });
+    } else {
+      heroField = new Field($("#dust"), hero);
+      nameField = new Field($("#dust"), hero, { shared: true });
+    }
     contactField = new Field($("#dust2"), $("#contact"));
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
       setTimeout(function () { buildMorph(); startMorph(); nameField.fromText($(".ar-name")); contactField.drift(LOW ? 50 : 160); requestAnimationFrame(function loop(t) { heroField.step(t); nameField.step(t); contactField.step(t); requestAnimationFrame(loop); }); }, 250);
     });
-    var rt; addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { buildMorph(); startMorph(); contactField.drift(LOW ? 50 : 160); }, 200); });
+    /* iOS fires resize when the address bar shows or hides while scrolling: only a width change rebuilds */
+    var rt, lastW = innerWidth; addEventListener("resize", function () { if (LOW && innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rt); rt = setTimeout(function () { buildMorph(); startMorph(); nameField.fromText($(".ar-name")); contactField.drift(LOW ? 50 : 160); }, 200); });
   }
 
   /* ---------- cursor ---------- */

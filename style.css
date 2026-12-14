@@ -439,3 +439,9 @@ html[dir=rtl] .links .pill{padding:3px 14px 3px 4px}
 .links .pill,.lang{position:relative}.links .pill::after,.lang::after{content:"";position:absolute;inset:-4px}
 /* phones: drop costly full-screen filters */
 @media (pointer:coarse),(max-width:760px){.grain{display:none}.nav.solid{backdrop-filter:none;background:rgba(243,220,221,.97)}.m-ring{animation:none}}
+
+.pdust{position:absolute;z-index:2;pointer-events:none}
+.ar-name{position:relative}
+@media (pointer:coarse),(max-width:760px){
+  .ar-name{font-size:clamp(80px,24vw,112px)}
+}
