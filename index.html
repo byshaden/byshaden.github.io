@@ -3,177 +3,216 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shaden Abdullah · AI Specialist</title>
-<meta name="description" content="Shaden Abdullah, AI Specialist. NLP, RAG and LLMs, computer vision. Projects, toolkit and contact.">
-<meta property="og:title" content="Shaden Abdullah · AI Specialist">
-<meta property="og:description" content="I turn data into AI products that solve real problems.">
+<title>Shaden Abdullah · AI Developer</title>
+<meta name="description" content="Shaden Abdullah, AI Developer. LLM and RAG applications, computer vision and machine learning, built end to end. Basira, Ofoq, ChildTrack and more.">
+<meta property="og:title" content="Shaden Abdullah · AI Developer">
+<meta property="og:description" content="AI developer building LLM, RAG and computer-vision products end to end.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://byshaden.github.io/">
-<meta name="theme-color" content="#0b0f16">
 <meta property="og:image" content="https://byshaden.github.io/icon-512.png">
+<meta name="theme-color" content="#f3dcdd">
 <link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preload" href="fonts/bodoni-moda-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#bring" data-i18n="skip">Skip to content</a>
+<svg width="0" height="0" class="defs" aria-hidden="true"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .23 0 0 0 0 .05 0 0 0 0 .12 0 0 0 .08 0"/></filter></svg>
 
-<header class="nav">
+<div class="sprog" id="sprog" aria-hidden="true"></div>
+<header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a class="logo" href="#top" aria-label="Shaden Abdullah, home">
-      <img class="mono-badge" src="icon-192.png" width="36" height="36" alt="">
-      <span class="logo-txt" data-i18n="logo">Shaden Abdullah</span>
-    </a>
+    <nav class="secnav" aria-label="Sections">
+      <span class="sn-track"><span class="sn-fill" id="snFill"></span><span class="sn-pulse"></span></span>
+      <ol>
+        <li><a href="#top" data-s="top" aria-label="Home"><i></i></a></li>
+        <li><a href="#bring" data-s="bring" aria-label="Expertise"><i></i></a></li>
+        <li><a href="#work" data-s="work" aria-label="Work"><i></i></a></li>
+        <li><a href="#path" data-s="path" aria-label="Experience"><i></i></a></li>
+        <li><a href="#contact" data-s="contact" aria-label="Contact"><i></i></a></li>
+      </ol>
+      <span class="sn-label" id="snLabel" aria-live="polite"><b>01</b> Shaden</span>
+    </nav>
     <nav class="links" aria-label="Main">
-      <a href="#about" data-i18n="nav_about">About</a>
-      <a href="#work" data-i18n="nav_work">Work</a>
-      <a href="#contact" data-i18n="nav_contact">Contact</a>
-      <button class="lang" id="lang" type="button" aria-label="Switch language">عربي</button>
+      <a class="pill" href="#contact"><span data-i18n="nav_contact">Let's talk</span><span class="pill-ic" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <button class="lang" id="lang" type="button" aria-label="Switch language to Arabic"><span class="lg-thumb" aria-hidden="true"></span><span class="lg lg-en" aria-hidden="true">EN</span><span class="lg lg-ar" aria-hidden="true">ع</span></button>
     </nav>
   </div>
 </header>
 
 <main id="top">
 
-  <!-- HERO -->
-  <section class="hero wrap">
-    <div class="hero-card">
-      <svg class="net" viewBox="0 0 420 340" aria-hidden="true">
-        <defs>
-          <linearGradient id="wire" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a78bfa" stop-opacity=".12"/><stop offset="1" stop-color="#22d3ee" stop-opacity=".4"/></linearGradient>
-          <linearGradient id="hot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
-          <radialGradient id="glow"><stop offset="0" stop-color="#22d3ee" stop-opacity=".75"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
-        </defs>
-        <g id="wires" stroke="url(#wire)" stroke-width="1" fill="none"></g>
-        <path class="flow" d="M80 150 L210 190 L340 180" stroke="url(#hot)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-        <path class="flow f2" d="M80 210 L210 130 L340 180" stroke="url(#hot)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-        <circle class="glow" cx="340" cy="180" r="40" fill="url(#glow)"/>
-        <g id="nodes" stroke-width="1.6"></g>
-        <g class="net-lbl"><text x="80" y="326">input</text><text x="210" y="326">hidden</text><text x="340" y="326">output</text></g>
-      </svg>
-
-      <div class="hero-txt">
-        <div class="path"><span class="live-dot"></span>~/byshaden <span class="dim">/</span> <span class="cy">ai-specialist</span></div>
-        <h1 class="name">
-          <span class="n1" data-i18n="name1">Shaden</span>
-          <span class="n2" data-i18n="name2">Abdullah</span>
-        </h1>
-        <p class="ar-name" lang="ar" dir="rtl" data-i18n="altname">شادن عبدالله</p>
-        <p class="role" data-i18n="role">AI Specialist · NLP · RAG &amp; LLMs · Computer Vision</p>
-        <div class="cta">
-          <a class="btn primary" href="#work" data-i18n="cta_work">View my work</a>
-          <a class="btn ghost" href="#contact" data-i18n="cta_contact">Get in touch</a>
-        </div>
+<!-- ===== HERO ===== -->
+<section class="hero" id="top-sec" data-sec data-id="top" aria-labelledby="h1">
+  <div class="grain"></div>
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <div class="hero-tx">
+      <p class="avail ld" style="--i:0"><span class="pulse"></span><span data-i18n="avail">Open to AI &amp; ML roles · Riyadh · Aseer</span></p>
+      <h1 id="h1"><span class="en-name ld" style="--i:1" data-i18n="name">Shaden</span><span class="ar-name" aria-hidden="true">شادن</span></h1>
+      <p class="role ld" style="--i:2" data-i18n-html="role">AI Developer · <em>LLM, RAG &amp; Computer Vision</em></p>
+      <p class="typer ld" style="--i:3" aria-hidden="true"><span class="tp-k">&gt;</span> <span id="typer"></span><span class="caret"></span></p>
+      <p class="summary ld" style="--i:3" data-i18n="summary">I build AI products end to end, from raw data and models to the API and the interface people actually use. Two of them are live online today, built for Arabic-speaking users.</p>
+      <div class="acts ld" style="--i:4">
+        <a class="btn btn-berry" href="#work" data-i18n="cta_work">Explore my work</a>
+        <a class="btn btn-line" href="Shaden_Alshahrani_CV.pdf" download data-i18n="cta_cv">Download CV</a>
       </div>
-    </div>
-  </section>
-
-  <!-- ABOUT / BENTO -->
-  <section id="about" class="wrap section">
-    <div class="bento">
-      <article class="tile about reveal">
-        <div class="label" data-i18n="l_about">01 · ABOUT</div>
-        <h2 class="lead" data-i18n-html="lead">I turn data into <span class="vi">AI products</span> that solve real problems.</h2>
-        <p class="muted" data-i18n="about_p">AI Specialist with a Bachelor's in Artificial Intelligence. I work across machine learning, computer vision and NLP, from data and models to APIs and interfaces, with a focus on healthcare and legal tech.</p>
-        <p class="ar-line" lang="ar" dir="rtl" data-i18n="about_alt">أحوّل البيانات إلى حلول ذكية تصنع أثرًا حقيقيًا</p>
-      </article>
-
-      <article class="tile term reveal" aria-label="Terminal">
-        <div class="bar" aria-hidden="true"><span></span><span></span><span></span></div>
-        <div class="tb" dir="ltr" id="term"></div>
-      </article>
-
-      <article class="tile edu reveal">
-        <div class="label" data-i18n="l_edu">02 · EDUCATION</div>
-        <div>
-          <div class="big">B.Sc.</div>
-          <div class="et" data-i18n="deg">Artificial Intelligence</div>
-          <div class="es" data-i18n="deg_y">graduated 2025</div>
-        </div>
-        <div class="hr"></div>
-        <div>
-          <div class="et" data-i18n="boot">AI Models Bootcamp</div>
-          <div class="es" data-i18n="boot_y">Tuwaiq Academy · 2026</div>
-        </div>
-      </article>
-
-      <article class="tile kit reveal">
-        <div class="label" data-i18n="l_kit">03 · TOOLKIT</div>
-        <div id="kit"></div>
-      </article>
-    </div>
-  </section>
-
-  <!-- WORK -->
-  <section id="work" class="wrap section">
-    <div class="sec-head reveal">
-      <div>
-        <div class="label" data-i18n="l_work">04 · SELECTED WORK</div>
-        <h2 class="sec-title" data-i18n="work_t">Things I've built</h2>
-      </div>
+      <dl class="proof ld" style="--i:5">
+        <div><dt><b data-count="2">0</b></dt><dd data-i18n="p1">AI apps live online</dd></div>
+        <div><dt><b data-count="93" data-pre="~" data-suf="%">0</b></dt><dd data-i18n="p2">detection accuracy, ChildTrack</dd></div>
+        <div><dt><b data-count="98.6" data-suf="%">0</b></dt><dd data-i18n="p3">recall, cancer classifier</dd></div>
+      </dl>
     </div>
 
-    <!-- Featured -->
-    <article class="feat reveal">
-      <div class="feat-txt">
-        <div class="row"><span class="badge" data-i18n="featured">FEATURED</span><span class="meta" data-i18n="b_meta">capstone · team of 4</span></div>
-        <h3 class="feat-title">Basira <span class="ar-acc" lang="ar">بصيرة</span></h3>
-        <p class="muted" data-i18n="b_desc">AI legal contract analyzer for Saudi law. Upload a contract, get a risk verdict, clause-by-clause explanations, and a legal-advisor chat that knows your contract.</p>
-        <div class="pills"><span>RAG</span><span>GPT-4o</span><span>Pinecone</span><span>FastAPI</span><span>React</span></div>
-        <div class="feat-links">
-          <a class="btn primary sm" href="https://basira1.netlify.app/" target="_blank" rel="noopener" data-i18n="live">Live demo ↗</a>
-          <a class="btn ghost sm" href="https://github.com/byshaden/basira-legal-analyzer" target="_blank" rel="noopener" data-i18n="code">Code ↗</a>
-        </div>
+    <div class="morph" id="morph" aria-hidden="true">
+      <div class="m-ring"></div>
+      <p class="m-cap"><span id="mnum" hidden></span><span id="mcap">Neural network</span></p>
+    </div>
       </div>
-      <div class="feat-ill" aria-hidden="true">
-        <svg viewBox="0 0 330 270">
-          <rect x="46" y="34" width="190" height="236" rx="12" fill="#f5f3ff" fill-opacity=".06" stroke="#3b3360"/>
-          <rect x="66" y="56" width="90" height="8" rx="4" fill="#c4b5fd" fill-opacity=".7"/>
-          <rect x="66" y="80" width="150" height="5" rx="2.5" fill="#8b93a7" fill-opacity=".45"/>
-          <rect x="66" y="92" width="130" height="5" rx="2.5" fill="#8b93a7" fill-opacity=".45"/>
-          <g class="cl" style="animation-delay:.2s"><rect x="58" y="108" width="168" height="30" rx="6" fill="#3fb950" fill-opacity=".12" stroke="#3fb950" stroke-opacity=".6"/><rect x="66" y="117" width="120" height="5" rx="2.5" fill="#56d364"/><rect x="66" y="127" width="90" height="5" rx="2.5" fill="#56d364" fill-opacity=".6"/></g>
-          <g class="cl danger" style="animation-delay:.5s"><rect x="58" y="146" width="168" height="30" rx="6" fill="#f85149" fill-opacity=".12" stroke="#f85149" stroke-opacity=".7"/><rect x="66" y="155" width="134" height="5" rx="2.5" fill="#ff7b72"/><rect x="66" y="165" width="70" height="5" rx="2.5" fill="#ff7b72" fill-opacity=".6"/></g>
-          <g class="cl" style="animation-delay:.8s"><rect x="58" y="184" width="168" height="30" rx="6" fill="#d29922" fill-opacity=".12" stroke="#d29922" stroke-opacity=".6"/><rect x="66" y="193" width="110" height="5" rx="2.5" fill="#e3b341"/><rect x="66" y="203" width="80" height="5" rx="2.5" fill="#e3b341" fill-opacity=".6"/></g>
-          <rect x="66" y="226" width="140" height="5" rx="2.5" fill="#8b93a7" fill-opacity=".45"/>
-          <circle cx="254" cy="92" r="44" fill="#0b0f16" stroke="#262c38"/>
-          <circle cx="254" cy="92" r="32" fill="none" stroke="#262c38" stroke-width="7"/>
-          <circle class="gauge" cx="254" cy="92" r="32" fill="none" stroke="#e3b341" stroke-width="7" stroke-linecap="round" stroke-dasharray="120 201" transform="rotate(-90 254 92)"/>
-          <text x="254" y="90" class="g-t">Needs</text><text x="254" y="105" class="g-t">review</text>
-        </svg>
+  <a class="scroll" href="#bring" aria-label="Scroll to content"><span></span></a>
+</section>
+
+<!-- ===== TOOLS TICKER ===== -->
+<section class="ticker" aria-label="Tools and technologies I use">
+  <div class="tk-row" id="tk1"></div>
+  <div class="tk-row rev" id="tk2"></div>
+</section>
+
+<!-- ===== WHAT I BRING ===== -->
+<section class="bring" id="bring" data-sec aria-labelledby="bring-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow rv" data-i18n="e_bring">What I bring</p>
+      <h2 id="bring-h" class="big rv" data-i18n-html="bring_h">Four things I do <em>well</em>, each with proof.</h2>
+    </div>
+    <div class="caps">
+      <article class="cap rv" style="--i:0">
+        <div class="viz v-rag"><span class="doc"></span><span class="ln l1"></span><span class="vec"><i></i><i></i><i></i><i></i></span><span class="ln l2"></span><span class="llm">LLM</span></div>
+        <h3 data-i18n="c1">LLM &amp; RAG applications</h3>
+        <p data-i18n="c1d">Retrieval pipelines that ground answers in real documents: embeddings, vector search, re-ranking, and a chat on top.</p>
+        <p class="proofs"><span data-i18n="seen">Seen in</span> <a href="#w-basira">Basira</a> · <a href="https://github.com/byshaden/RAG-System" target="_blank" rel="noopener">RAG System</a></p>
+      </article>
+      <article class="cap rv" style="--i:1">
+        <div class="viz v-cv"><span class="fr"><i class="bb b1"></i><i class="bb b2"></i></span></div>
+        <h3 data-i18n="c2">Computer vision</h3>
+        <p data-i18n="c2d">Detection, tracking and classification with YOLOv8, OpenCV and transfer learning, from labelling data to alerts.</p>
+        <p class="proofs"><span data-i18n="seen">Seen in</span> <a href="#w-child">ChildTrack</a> · <span data-i18n="grad">graduation project</span> · <a href="https://github.com/byshaden/Transfer-learning-and-finetuning" target="_blank" rel="noopener">Food11</a></p>
+      </article>
+      <article class="cap rv" style="--i:2">
+        <div class="viz v-ml"><i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:52%"></i><i style="--h:88%"></i><i style="--h:70%"></i></div>
+        <h3 data-i18n="c3">Data &amp; machine learning</h3>
+        <p data-i18n="c3d">Cleaning, EDA, feature engineering and honest evaluation: cross-validation, F1, confusion matrices, class imbalance.</p>
+        <p class="proofs"><span data-i18n="seen">Seen in</span> <a href="https://github.com/byshaden/Wesad" target="_blank" rel="noopener">Stress Detection</a> · <a href="https://github.com/byshaden/ai-bootcamp-journey" target="_blank" rel="noopener">Bootcamp</a></p>
+      </article>
+      <article class="cap rv" style="--i:3">
+        <div class="viz v-ar"><span>ع</span><span>A</span></div>
+        <h3 data-i18n="c4">Arabic-first products</h3>
+        <p data-i18n="c4d">Interfaces and models that work in Arabic from day one: Saudi contracts, school textbooks, bilingual chat.</p>
+        <p class="proofs"><span data-i18n="seen">Seen in</span> <a href="#w-basira">Basira</a> · <a href="#w-ofoq">Ofoq</a> · <a href="https://github.com/byshaden/Saudi-Culinary-Chatbot" target="_blank" rel="noopener">Norah</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SELECTED WORK (sticky story) ===== -->
+<section class="work" id="work" data-sec aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow rv" data-i18n="e_work">Selected work</p>
+      <h2 id="work-h" class="big rv" data-i18n-html="work_h">Three products, <em>three real problems.</em></h2>
+    </div>
+    <div class="story">
+      <div class="panel" id="panel">
+        <div class="pager" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+        <article class="pj on" id="w-basira">
+          <p class="pj-k"><span>01</span> <span data-i18n="b_k">Legal tech · capstone · team of 4</span></p>
+          <h3 class="pj-n">Basira <span>بصيرة</span></h3>
+          <p class="pj-l" data-i18n="b_l">Most people sign contracts they don't fully understand. Basira reads a Saudi contract, from a PDF or a phone photo, and explains every clause against Saudi law.</p>
+          <ul class="pj-b">
+            <li data-i18n="b_b1">Classifies the contract, then flags each clause as safe, unclear or dangerous with its legal reference</li>
+            <li data-i18n="b_b2">Advanced RAG: HyDE expansion, Pinecone search, cross-encoder re-ranking, GPT-4o</li>
+            <li data-i18n="b_b3">PII redacted before any model call; encrypted storage; deployed with Docker</li>
+          </ul>
+          <p class="pj-s">GPT-4o · RAG · Pinecone · FastAPI · React · Docker</p>
+          <div class="acts"><a class="btn btn-berry" href="https://basira1.netlify.app/" target="_blank" rel="noopener" data-i18n="live">Open live demo ↗</a><a class="lnk" href="https://github.com/byshaden/basira-legal-analyzer" target="_blank" rel="noopener" data-i18n="code">Read the code</a></div>
+        </article>
+        <article class="pj" id="w-ofoq">
+          <p class="pj-k"><span>02</span> <span data-i18n="o_k">Education · solo project · in use</span></p>
+          <h3 class="pj-n">Ofoq <span>أُفُق</span></h3>
+          <p class="pj-l" data-i18n="o_l">Preparing a lesson takes a teacher hours. Ofoq turns pages from the textbook into a complete, narrated lesson that plays in class, even offline.</p>
+          <ul class="pj-b">
+            <li data-i18n="o_b1">Authoring tool: pick subject, unit and textbook pages; an LLM writes objectives, glossary, questions and summary</li>
+            <li data-i18n="o_b2">Each session explained with 3D scenes and sentence-by-sentence voice narration</li>
+            <li data-i18n="o_b3">Designed and built alone; used by a primary-school teacher</li>
+          </ul>
+          <p class="pj-s">LLM · Claude · text-to-speech · 3D scenes · Vercel</p>
+          <p class="private"><span class="lock"></span><span data-i18n="o_priv">Private build for one classroom · live demo on request</span></p>
+        </article>
+        <article class="pj" id="w-child">
+          <p class="pj-k"><span>03</span> <span data-i18n="c_k">Safety · team of 3 · my role: ML engineer</span></p>
+          <h3 class="pj-n">ChildTrack</h3>
+          <p class="pj-l" data-i18n="c_l">In a busy place, a child can drift away from their family in seconds. ChildTrack watches a camera feed and raises an alert when a child is left alone.</p>
+          <ul class="pj-b">
+            <li data-i18n="c_b1">Trained the YOLOv8 child/adult detector on 2,000+ frames: about 93% accuracy</li>
+            <li data-i18n="c_b2">ByteTrack keeps identities across frames; grouping logic pairs children with adults</li>
+            <li data-i18n="c_b3">Alerts when a child is alone or leaves their group</li>
+          </ul>
+          <p class="pj-s">YOLOv8 · ByteTrack · OpenCV · PyTorch · Gradio</p>
+          <div class="acts"><a class="btn btn-berry" href="https://github.com/byshaden/childtrack" target="_blank" rel="noopener" data-i18n="repo">View the repo ↗</a></div>
+        </article>
       </div>
-    </article>
-
-    <div class="grid" id="projects"></div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact" class="wrap section">
-    <div class="contact reveal">
-      <div class="label" data-i18n="l_contact">05 · CONTACT</div>
-      <h2 class="contact-t" data-i18n="contact_t">Let's build something smart.</h2>
-      <p class="muted" data-i18n="contact_p">Open to AI and ML roles, collaborations and interesting problems.</p>
-      <div class="cta center">
-        <a class="btn primary mail" href="mailto:shaden.alshahrani02@gmail.com">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-          shaden.alshahrani02@gmail.com
-        </a>
-        <a class="btn ghost" href="https://github.com/byshaden" target="_blank" rel="noopener">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-          GitHub
-        </a>
+      <div class="visuals">
+        <figure class="vis v1" data-k="0">
+          <div class="cascade">
+            <div class="win w-home"><div class="win-bar"><i></i><i></i><i></i><span>basira1.netlify.app</span></div><img src="img/basira_home.jpg" alt="Basira home page: read your contract with expert eyes" loading="lazy"></div>
+            <div class="win w-cl"><div class="win-bar"><i></i><i></i><i></i><span>clause review</span></div><img src="img/basira_clauses.jpg" alt="Basira's clause-by-clause review of an employment contract" loading="lazy"></div>
+            <div class="win w-chat"><div class="win-bar"><i></i><i></i><i></i><span>legal advisor</span></div><img src="img/basira_chat.jpg" alt="Basira's legal advisor answering with Saudi labor-law articles" loading="lazy"></div>
+          </div>
+          <div class="pipe"><span>PII</span><span>classify</span><span>HyDE ×5</span><span>top-40</span><span>re-rank top-8</span><span>GPT-4o</span></div>
+          <span class="sweep"></span>
+        </figure>
+        <figure class="vis v2" data-k="1">
+          <div class="duo"><div class="ph p-a"><div class="screen"><img src="img/ofoq_landing.jpg" alt="Ofoq landing page with a 3D lesson preview" loading="lazy"></div></div><div class="ph p-b"><div class="screen"><img src="img/ofoq_m.jpg" alt="Ofoq subjects page for a teacher" loading="lazy"></div></div></div>
+          <span class="sweep"></span>
+        </figure>
+        <figure class="vis v3" data-k="2">
+          <div class="cctv"><img src="img/childtrack_frame.jpg" alt="Blurred ChildTrack test footage with detection boxes" loading="lazy"><i class="bx a"><em>adult · G1</em></i><i class="bx c"><em>child · G1</em></i><span class="rec">● REC · cam 02</span><span class="sweep"></span><span class="alert" data-i18n="alert">⚠ child alone · alert sent</span></div>
+        </figure>
       </div>
     </div>
-  </section>
+
+    <h3 class="sub-h rv" data-i18n="more_h">More from the lab</h3>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- ===== EXPERIENCE ===== -->
+<section class="path" id="path" data-sec aria-labelledby="path-h">
+  <div class="wrap path-in">
+    <div class="sec-head sticky-head">
+      <p class="eyebrow rv" data-i18n="e_path">Experience &amp; education</p>
+      <h2 id="path-h" class="big rv" data-i18n-html="path_h">The path <em>so far.</em></h2>
+    </div>
+    <ol class="timeline" id="timeline"></ol>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="contact" id="contact" data-sec aria-labelledby="contact-h">
+  <canvas id="dust2" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="eyebrow light rv" data-i18n="e_contact">Contact</p>
+    <h2 id="contact-h" class="huge rv" data-i18n-html="contact_h">Let's build something <em>smart.</em></h2>
+    <p class="c-p rv" data-i18n="contact_p">I'm looking for an entry-level AI, ML or data role in Riyadh or Aseer. Email is the fastest way to reach me.</p>
+    <a class="mail rv" href="mailto:shaden.alshahrani02@gmail.com">shaden.alshahrani02@gmail.com</a>
+    <div class="acts rv"><a class="btn btn-pearl" href="Shaden_Alshahrani_CV.pdf" download data-i18n="cta_cv">Download CV</a><a class="btn btn-line light" href="https://github.com/byshaden" target="_blank" rel="noopener">GitHub ↗</a></div>
+  </div>
+  <footer class="foot wrap"><span>© 2026 Shaden Abdullah</span><span data-i18n="foot">Designed &amp; built in Saudi Arabia</span></footer>
+</section>
 </main>
-
-<footer class="wrap foot">
-  <span>© 2026 Shaden Abdullah</span>
-  <span class="dim" data-i18n="foot">Designed &amp; built in Saudi Arabia</span>
-</footer>
-
-<script src="main.js"></script>
+<div class="cur" aria-hidden="true"><i></i></div>
+<script src="main.js" defer></script>
 </body>
 </html>
