@@ -437,3 +437,5 @@ html[dir=rtl] .links .pill{padding:3px 14px 3px 4px}
 .lg-thumb{top:3px;bottom:3px;left:3px;width:calc(50% - 3px)}
 @media(max-width:560px){.links .pill{padding:3px}.lang{width:66px}}
 .links .pill,.lang{position:relative}.links .pill::after,.lang::after{content:"";position:absolute;inset:-4px}
+/* phones: drop costly full-screen filters */
+@media (pointer:coarse),(max-width:760px){.grain{display:none}.nav.solid{backdrop-filter:none;background:rgba(243,220,221,.97)}.m-ring{animation:none}}
