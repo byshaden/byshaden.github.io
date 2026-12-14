@@ -3,6 +3,8 @@
   var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  /* the page refuses to run inside someone else's frame (clickjacking) */
+  if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch (e) { document.documentElement.style.display = "none"; return; } }
   var lang = "en";
 
   /* ---------- data ---------- */
@@ -155,13 +157,13 @@
       var sx0 = p0 ? p0.x : LOW ? tx + (Math.random() - 0.5) * 10 * d0 : Math.random() * CW, sy0 = p0 ? p0.y : LOW ? ty + (8 + Math.random() * 18) * d0 : Math.random() * CH;
       return { tx: tx, ty: ty, x: sx0, y: sy0, vx: 0, vy: 0, c: COLS[(Math.random() * COLS.length) | 0], r: (LOW ? Math.random() * 0.35 + 0.65 : Math.random() * 0.6 + 1.2) * d0 };
     });
-    byColor(this.parts);
+    byColor(this.parts); this.still = false;
     el.classList.add("dusted");
   };
   Field.prototype.drift = function (n) {
     var r = this.size(), c = this.c, d0 = this.d;
     this.parts = []; for (var i = 0; i < n; i++) { var x = Math.random() * c.width, y = Math.random() * c.height; this.parts.push({ tx: x, ty: y, x: x, y: y, vx: 0, vy: 0, ph: Math.random() * 6.28, c: i % 5 ? "rgba(234,184,178,.55)" : "rgba(255,248,245,.8)", r: (Math.random() * 1.4 + 0.6) * d0 }); }
-    byColor(this.parts);
+    byColor(this.parts); this.still = false;
     this.o.drift = true;
   };
   Field.prototype.step = function (t) {
@@ -435,7 +437,7 @@
     skip: "تخطَّ إلى المحتوى", logo: "شادن عبدالله", nav_bring: "خبراتي", nav_work: "أعمالي", nav_path: "المسيرة", nav_contact: "لنتحدّث",
     avail: "متاحة لوظائف الذكاء الاصطناعي · الرياض · عسير", name: "شادن",
     role: "مطوّرة ذكاء اصطناعي · <em>نماذج اللغة وRAG والرؤية الحاسوبية</em>",
-    summary: "أبني منتجات الذكاء الاصطناعي من أولها لآخرها: من البيانات الخام والنماذج إلى واجهة البرمجة والواجهة التي يستخدمها الناس فعلًا. اثنان منها منشوران اليوم على الإنترنت، ومصمّمان لمستخدمين يتحدثون العربية.",
+    summary: "أبني منتجات الذكاء الاصطناعي من أولها لآخرها: من البيانات الخام والنماذج إلى واجهة البرمجة والواجهة التي يستخدمها الناس فعلًا. ثلاثة منها منشورة اليوم على الإنترنت، ومصمّمة لمستخدمين يتحدثون العربية.",
     cta_work: "استكشف أعمالي", cta_cv: "حمّل السيرة الذاتية",
     p1: "مشاريع منفّذة", p2: "مشاريع متاحة على الإنترنت", p3: "شهادات ودورات", sc_tag: "ذكاء اصطناعي بالعربية أولًا",
     e_bring: "ما أقدّمه", bring_h: "أربعة أشياء أتقنها، <em>ولكل منها دليل.</em>",

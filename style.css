@@ -251,7 +251,7 @@ html[dir=rtl] .card:hover .go b{translate:-4px 0}
 .huge{font:400 clamp(60px,9vw,150px)/.92 var(--serif);letter-spacing:-.03em;margin:0;max-width:12ch}
 .huge em{color:var(--rose-soft)}
 .c-p{max-width:46ch;font-size:19px;color:#ecd3d6;margin:30px 0 18px}
-.mail{display:inline-block;font:400 clamp(24px,3.4vw,46px) var(--serif);font-style:italic;color:var(--rose-soft);text-decoration:none;margin-bottom:32px;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .45s var(--ease),opacity var(--dur) var(--ease),translate var(--dur) var(--ease);word-break:break-all}
+.mail{display:inline-block;font:400 clamp(24px,3.4vw,46px) var(--serif);font-style:italic;color:var(--rose-soft);text-decoration:none;margin-bottom:32px;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .45s var(--ease),opacity var(--dur) var(--ease),translate var(--dur) var(--ease);overflow-wrap:normal;word-break:normal;max-width:100%}
 .mail:hover{background-size:100% 1.5px}
 .foot{position:relative;z-index:3;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:clamp(90px,12vh,140px);padding-block:24px;border-top:1px solid rgba(255,248,245,.16);color:#dcbdc2;font-size:14px}
 
@@ -482,3 +482,5 @@ html[dir=rtl] .card .fig{justify-content:flex-start}
 @keyframes fglow{50%{stroke-width:6;stroke:rgba(234,184,178,.4)}}
 @media (prefers-reduced-motion:reduce){.fig *{animation:none!important;transition:none!important}.fig .f-dot{display:none}}
 @media(max-width:560px){.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px}.proof b{font-size:30px}.proof dd{font-size:12.5px}}
+html[dir] .ar-name.dusted{clip-path:none;animation:none}
+@media(max-width:560px){.mail{font-size:clamp(22px,6.6vw,30px)}}
