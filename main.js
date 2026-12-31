@@ -7,6 +7,91 @@
   if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch (e) { document.documentElement.style.display = "none"; return; } }
   var lang = "en";
 
+  /* ---------- page loader: nodes appear and wire together as real progress (images + fonts) comes in, then the screen lifts ---------- */
+  var revealed = new Promise(function (done) {
+    var box = $("#loader");
+    if (!box) { done(); return; }
+    var bar = $("#loBar"), pctEl = $("#loPct"), cv = $("#loNet"), ctx = cv.getContext("2d");
+    var t0 = performance.now(), shown = 0, target = 0, finished = false, closing = 0;
+    var seen = false; try { seen = sessionStorage.getItem("sh-seen") === "1"; sessionStorage.setItem("sh-seen", "1"); } catch (e) {}
+    var minShow = reduced ? 200 : (seen ? 300 : 900);
+    /* real progress: every image on the page (lazy ones are fetched now too, so nothing pops in later),
+       the fonts, and the browser's own load event. The loader opens only when all of them are in. */
+    var srcs = $$("img").map(function (i) { return i.currentSrc || i.src; }).filter(function (u, k, a) { return u && a.indexOf(u) === k; });
+    var total = srcs.length + 2, got = 0, keep = [];
+    function bump() { got++; target = got / total * 100; if (got >= total) finish(); }
+    srcs.forEach(function (u) { var im = new Image(); keep.push(im); im.onload = im.onerror = function () { (im.decode ? im.decode() : Promise.resolve()).catch(function () {}).then(bump); }; im.src = u; });
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(bump);
+    if (document.readyState === "complete") bump(); else addEventListener("load", bump, { once: true });
+
+    /* the network: nodes scattered round the centre, each with the progress value at which it lights up */
+    var W, H, dpr = Math.min(2, devicePixelRatio || 1), nodes = [], edges = [];
+    function build() {
+      W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = 26, cx = W / 2, cy = H / 2 - 18, R = Math.min(W, H) * 0.09 + 34;
+      nodes = []; edges = [];
+      for (var i = 0; i < n; i++) {
+        var a = i * 2.399963 + 0.3, r = R * Math.sqrt((i + 0.5) / n);
+        nodes.push({ x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r, at: (r / R) * 80 + Math.random() * 8, ph: Math.random() * 6.28, s: 0.9 + Math.random() * 0.9 });
+      }
+      nodes.forEach(function (p, i) {
+        var near = nodes.map(function (q, j) { return { j: j, d: Math.hypot(p.x - q.x, p.y - q.y) }; }).filter(function (o) { return o.j > i; }).sort(function (u, v) { return u.d - v.d; }).slice(0, 2);
+        near.forEach(function (o) { edges.push({ a: i, b: o.j, at: Math.max(p.at, nodes[o.j].at) + 4 }); });
+      });
+    }
+    build();
+    var rz; addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(build, 120); });
+
+    function draw(now) {
+      var t = now - t0;
+      shown += ((finished ? 100 : target) - shown) * (reduced ? 1 : 0.08);
+      var v = shown;
+      bar.style.transform = "scaleX(" + (v / 100).toFixed(4) + ")";
+      pctEl.textContent = Math.round(v);
+      ctx.clearRect(0, 0, W, H);
+      /* the whole network is there from the first frame as a faint outline; loading lights it up */
+      ctx.strokeStyle = "rgba(151,57,63,.08)"; ctx.lineWidth = 0.6; ctx.beginPath();
+      edges.forEach(function (e) { var A = nodes[e.a], B = nodes[e.b]; ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); }); ctx.stroke();
+      ctx.fillStyle = "rgba(151,57,63,.18)";
+      nodes.forEach(function (p) { ctx.beginPath(); ctx.arc(p.x, p.y, p.s * 0.8, 0, 6.29); ctx.fill(); });
+      /* signals travel the wired edges */
+      edges.forEach(function (e, k) {
+        var k1 = Math.min(1, Math.max(0, (v - e.at) / 10)); if (!k1) return;
+        var A = nodes[e.a], B = nodes[e.b], ex = A.x + (B.x - A.x) * k1, ey = A.y + (B.y - A.y) * k1;
+        ctx.strokeStyle = "rgba(151,57,63," + (0.22 + closing * 0.4) + ")"; ctx.lineWidth = 0.6;
+        ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(ex, ey); ctx.stroke();
+        if (k1 === 1 && !reduced) {
+          var f = ((now / 1400) + k * 0.137) % 1;
+          ctx.fillStyle = "rgba(184,96,95,.75)"; ctx.beginPath(); ctx.arc(A.x + (B.x - A.x) * f, A.y + (B.y - A.y) * f, 0.9, 0, 6.29); ctx.fill();
+        }
+      });
+      nodes.forEach(function (p) {
+        var k2 = Math.min(1, Math.max(0, (v - p.at) / 6)); if (!k2) return;
+        var pulse = reduced ? 1 : 1 + Math.sin(now / 600 + p.ph) * 0.18;
+        var glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.s * 4);
+        glow.addColorStop(0, "rgba(234,184,178," + (0.55 * k2) + ")"); glow.addColorStop(1, "rgba(234,184,178,0)");
+        ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(p.x, p.y, p.s * 4, 0, 6.29); ctx.fill();
+        ctx.fillStyle = "rgba(151,57,63," + k2 + ")"; ctx.beginPath(); ctx.arc(p.x, p.y, p.s * k2 * pulse * (1 + closing * 0.5), 0, 6.29); ctx.fill();
+      });
+      if (finished && closing < 1) closing = Math.min(1, closing + 0.05);
+      if (!box.classList.contains("gone")) requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+
+    function finish() {
+      if (finished) return;
+      var wait = Math.max(0, minShow - (performance.now() - t0));
+      setTimeout(function () {
+        finished = true;
+        setTimeout(function () {
+          box.classList.add("out"); box.setAttribute("aria-hidden", "true"); done();
+          setTimeout(function () { box.classList.add("gone"); }, 1050);
+        }, reduced ? 0 : 650);
+      }, wait);
+    }
+    setTimeout(finish, 20000); /* only if something never answers at all */
+  });
+
   /* ---------- data ---------- */
   var more = [
     { url: "https://github.com/byshaden/Wesad", name: { en: "Stress Detection", ar: "كشف التوتر" }, meta: { en: "team of 4 · machine learning", ar: "فريق من 4 · تعلّم آلة" },
@@ -76,7 +161,7 @@
     if (reduced) { el.textContent = pre + to + suf; return; }
     (function f(t) { var k = Math.min(1, (t - t0) / 1800), v = to * (1 - Math.pow(1 - k, 4)); el.textContent = pre + v.toFixed(dec) + suf; if (k < 1) requestAnimationFrame(f); })(t0);
   }
-  setTimeout(function () { $$("[data-count]").forEach(count); }, 900);
+  revealed.then(function () { setTimeout(function () { $$("[data-count]").forEach(count); }, 700); });
 
   /* ---------- nav ---------- */
   var nav = $("#nav");
@@ -358,7 +443,7 @@
       nameField = new Field($("#dust"), hero, { shared: true });
     }
     contactField = new Field($("#dust2"), $("#contact"));
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
+    Promise.all([document.fonts ? document.fonts.ready : Promise.resolve(), revealed]).then(function () {
       setTimeout(function () { buildMorph(); startMorph(); nameField.fromText($(".ar-name")); contactField.drift(LOW ? 50 : 160); requestAnimationFrame(function loop(t) { heroField.step(t); nameField.step(t); contactField.step(t); requestAnimationFrame(loop); }); }, 250);
     });
     /* iOS fires resize when the address bar shows or hides while scrolling: only a width change rebuilds */
@@ -389,7 +474,7 @@
     else if (tpDel && tpN <= 0) { tpDel = false; tpI++; wait = 350; }
     setTimeout(typeTick, wait);
   }
-  setTimeout(typeTick, 1100);
+  revealed.then(function () { setTimeout(typeTick, 1100); });
 
   function splitWords(el) {
     if (el.dataset.split === lang) return;
@@ -460,6 +545,7 @@
     c_b1: "درّبتُ نموذج YOLOv8 لكشف الطفل والبالغ على أكثر من 2,000 إطار بدقة تقارب 93٪", c_b2: "ByteTrack يحافظ على هوية كل شخص، ومنطق التجميع يربط الطفل بالبالغ", c_b3: "تنبيه عندما يبقى الطفل وحده أو يغادر مجموعته",
     repo: "عرض المشروع ↗", alert: "⚠ طفل وحده · أُرسل تنبيه", more_h: "مشاريع أخرى",
     e_path: "الخبرة والتعليم", path_h: "المسيرة <em>حتى الآن.</em>",
+    ch_loc: "المدينة", ch_loc_v: "الرياض · عسير، السعودية",
     e_contact: "تواصل", contact_h: "لنبنِ شيئًا <em>ذكيًا</em> معًا.",
     contact_p: "أبحث عن وظيفة مبتدئة في الذكاء الاصطناعي أو تعلّم الآلة أو البيانات، في الرياض أو عسير. البريد أسرع طريقة للتواصل معي.",
     foot: "صُمّم وبُني في المملكة العربية السعودية"
