@@ -511,9 +511,9 @@ body{background:var(--vel),var(--blush)}
 @keyframes glow{0%,100%{box-shadow:0 0 0 3px rgba(234,184,178,.7),0 0 6px 2px rgba(184,96,95,.3)}50%{box-shadow:0 0 0 4px rgba(234,184,178,1),0 0 16px 6px rgba(184,96,95,.6)}}
 @media (prefers-reduced-motion:reduce){.pulse{animation:none}}
 
-/* ---------- page loader: a neural network wires itself up as the page loads, then the screen lifts ---------- */
-.loader{position:fixed;inset:0;z-index:200;background:var(--vel),radial-gradient(70% 60% at 50% 45%,var(--pearl) 0,var(--blush) 62%,var(--blush-2) 100%);color:var(--berry);clip-path:inset(0 0 0 0 round 0);transition:clip-path 1s cubic-bezier(.76,0,.24,1),visibility 0s 1s;animation:lo-safety .6s 21s forwards}
-.loader.out{clip-path:inset(0 0 100% 0 round 0 0 50% 50%);visibility:hidden;pointer-events:none}
+/* ---------- page loader: a neural network wires itself up as the page loads, then simply fades away ---------- */
+.loader{position:fixed;inset:0;z-index:200;background:var(--vel),radial-gradient(70% 60% at 50% 45%,var(--pearl) 0,var(--blush) 62%,var(--blush-2) 100%);color:var(--berry);transition:opacity .35s ease-out,visibility 0s .35s;animation:lo-safety .6s 21s forwards}
+.loader.out{opacity:0;visibility:hidden;pointer-events:none}
 .loader.gone{display:none}
 .lo-net{position:absolute;inset:0;width:100%;height:100%}
 .lo-foot{position:absolute;left:50%;top:calc(50% + clamp(78px,9vmin,104px));translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:10px}
@@ -522,14 +522,13 @@ body{background:var(--vel),var(--blush)}
 .lo-pct{margin:0;display:flex;align-items:flex-start;font:400 22px/1 var(--serif);font-style:italic;color:var(--rose-ink);font-variant-numeric:tabular-nums}
 .lo-pct sup{font-size:.5em;line-height:1;margin:.1em 0 0 .1em;color:var(--rose)}
 .loader .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.loader.out .lo-net{opacity:0;translate:0 -24px;transition:opacity .5s ease-out,translate .7s ease-out}
+
 @keyframes lo-safety{to{opacity:0;visibility:hidden}}
 body:has(.loader:not(.out)) .ld{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){
   .loader{transition:opacity .3s,visibility 0s .3s}
   .loader.out{clip-path:none;opacity:0}
 }
-.loader.out .lo-foot{opacity:0;transition:opacity .4s ease-out}
 
 /* ---------- contact channels: LinkedIn, GitHub, location ---------- */
 .chans{list-style:none;margin:0 0 36px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid rgba(255,248,245,.16);max-width:980px}

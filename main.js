@@ -85,8 +85,8 @@
         finished = true;
         setTimeout(function () {
           box.classList.add("out"); box.setAttribute("aria-hidden", "true"); done();
-          setTimeout(function () { box.classList.add("gone"); }, 1050);
-        }, reduced ? 0 : 650);
+          setTimeout(function () { box.classList.add("gone"); }, 400);
+        }, reduced ? 0 : 300);
       }, wait);
     }
     setTimeout(finish, 20000); /* only if something never answers at all */
